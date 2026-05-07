@@ -1,0 +1,608 @@
+BRIJ Release Notes - BD 18-February-2026
+============================================================
+
+
+Ticket: Force serial code router to launch in a new tab
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Issue: Benchmade wants to include a serial router in their webapp experience. They are currently trying to do this by iframing a digital hub into their webapp and it causes a bunch of navigation issues and generally doesn't work well. To get around this, we want to launch all serial router clicks into a new tab, both from digital hub and then from within a iframe in the webapp.
+
+Requests:
+    On click, launch serial router in new tab from digital hub
+    On click, launch serial router within iframe from webapp
+
+For testing: we would advise Benchmade when they do this to create a Digital Hub with nothing else in it just the serial router block. Then this hub would get put inside an iframe. 
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1212348644420736 Quick clarification needed on the Serial No. Router UX for the Web App:
+
+    Follow standard Web App flow: Show the "Module Name" selection window first?
+    Exempt/Direct launch: Skip the selection window and open the router immediately (consistent with Digital Hub drag-and-drop)
+
+Please share your suggestion here?
+
+Thanks
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213098002281957
+
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1201201865067203 if i am understanding you correctly, this ticket is just saying that clicking on a serial router within an iframe in a webapp should launch in a new tab. however, we are retaining all of the existing behaviors of the iframe module, nothing should change there. so it should follow standard webapp flow and standard auto-launch flow if selected, since it is still just an iframe module. the ticket is just noting that within the iframe, when a user clicks on the CTA for the serial router, it launches in a new tab.
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA Dates?
+Muhammad Bilal Qamar: Dev Complete:- 5-Feb-2026
+QA:- 9-Feb-2026 (because its a long weekend thats why)
+Muhammad Bilal Qamar: PR: https://github.com/brij-it/consumer-app-v2/pull/1649
+Muhammad Bilal Qamar: Demo Video:- https://www.loom.com/share/9dd03e3d861f4ef080a5ceb12b543fa3
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213225932429422
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212750610717743?focus=true
+
+============================================================
+
+Ticket: Must enforce https:// for Website Homepage URL in Profile
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Issue: We currently do not enforce https:// for the homepage URL in the profile, but this gets used in the experiences as the default URL for the logo, which causes an issue.
+
+Requirements:
+    Enforce https:// for Website Homepage URL in Profile
+    Update all profile URLs to use https:// for all brands
+    Ensure adding https:// to this URL does not cause problems for existing URLs in the profile or used in settings by trying to prepend this to links that already have it
+
+Other requirement:
+    Advanced settings for Rebate experience should have option for Link Logo to Website just like webapp and hub (we can make this a separate ticket as well but i do want it done at the same time)
+
+
+Watch the Loom: https://www.loom.com/share/a92da287fbbf4934afadb3b3253066c5
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213098002281966
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358Please share the Dev + QA Dates?
+Muhammad Zahid: Dev completion: 11 Feb
+QA Completion: 12 Feb
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1212348644420736 should we forcefully update existing profiles to add https:// where it’s missing (via migration), or only enforce validation on save and show an error if it’s not included?
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213227742825959
+
+https://www.loom.com/share/ffe0fd95851447a8b75fccf46665ea01
+Alina Arshad: Verified on Prod
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213351669923642
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213351669923644
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213056653768925?focus=true
+
+============================================================
+
+Ticket: Email pop up for csv export not appearing
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Hi https://app.asana.com/1/1201107700666250/profile/1201201865067203 the email pop for csv exports is not opening for Skullcandy. Here's a https://www.loom.com/share/ef81663e970c40bebe1663e443d338d2explanation. 
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/0/1210966187624470/1210966187624470 can you please check why its stopped on loading https://app.asana.com/0/1211544696407869/1211544696407869 also try to replicate it
+Muhammad Bilal Qamar: here is the PR for this fix
+https://github.com/brij-it/client-v2/pull/3712
+Mohammad Haris Ali: Thanks for the quick assistance on public holiday https://app.asana.com/0/1210966187624470/1210966187624470Really appreciated 👏 
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1208321057678838 i saw you created this as S-3 Low so planning to deploy with in the this sprint
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210873530051744
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052can we get the latest deployment?
+Maryam Afnan: https://www.loom.com/share/efb5230a4c1f44b8bed1690ba8de2e8c 
+verified
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213144764705116?focus=true
+
+============================================================
+
+Ticket: Abbreviate states
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Issue: Full state names in a dropdown is somewhat uncommon, so we should modify these two use the more common two letter abbreviations. This ticket was originally filed for the state dropdown under the address field in the Forms module, but we should apply this to any state dropdown in the platform:
+
+Requirements:
+    Identify any state dropdown menu in the application.
+    Verify that it uses the two letter state abbreviations and if it does not, modify it to show the two letter state abbreviation.
+    The two letter state abbreviations should also show up in the downloads for customer registrations and also in the Google Sheet if the integration is enabled.
+        Question: would a state field possibly show up in any other downloads?
+
+
+
+
+----------------------------------------
+
+
+Revolution Cooking would like us to abbreviate the states in the form/survey address dropdown. https://www.loom.com/share/9ba855dbc08a41a99d3c2fd679c8152f?sid=542d7d39-1b89-4c7b-b16d-9abec6039fec
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1211120416345705
+
+Mohammad Haris Ali: We need to abbreviate the states as per the "Revolution Cooking" request, we need to entertain it as a New Sprint Feature request also need to check with https://app.asana.com/0/profile/1210873530051744 and https://app.asana.com/0/profile/1201107662944600 is this change required on both C.A and B.D side?
+
+Moving this ticket to Next Sprint feature request so https://app.asana.com/0/profile/1210238684508769 can prioritize it accordingly
+
+
+Thanks
+
+cc: https://app.asana.com/0/profile/1201107700691426
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please share the Dev + QA Dates?
+Muhammad Zahid: https://app.asana.com/1/1201107700666250/profile/1211544608708780 please check on ca and list down here all the instances where we are adding addresses. Please place screenshot here so we can estimate.
+cc https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Ali Arshad: We need list of places.
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1207764933789358, we use the Address question inside the 
+    Form and survey and
+    Review Module
+There are two ways to fetch the address either attach the Form & Survey or Review module to the Registration module, or simply fill out the Form & Survey or Review module directly.
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please share the estimation on this ticket please?
+https://app.asana.com/1/1201107700666250/task/1211118261501723/comment/1213135450755280?focus=true
+Muhammad Zahid: Dev completion: 12 Feb
+QA Completion: 13 Feb
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 need to discuss for old record having conflict with https://app.asana.com/1/1201107700666250/profile/1210873530051744 for exports
+Muhammad Zahid: There are some instances of old records where state abbreviations of old records cannot be handled easily and we will end-up having anti patterns.
+    Registrations/customers export for old records
+    Rebate/customers export for new records
+    Advanced analytics having state/regions
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 you are requested to provide a script to https://app.asana.com/1/1201107700666250/profile/1210873530051744 for historical data migration
+Muhammad Zahid: https://app.asana.com/1/1201107700666250/profile/1211544608708780 we don't need to test historical data for now. Will do migration for this.
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1211544608708780what's the status of verification please confrim?
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211118261501723?focus=true
+
+============================================================
+
+Ticket: Benchmade - Long load times
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+https://app.asana.com/1/1201107700666250/profile/1210873530051744 this is a high priority customer. Here's https://www.loom.com/share/60d06ea2759b4b7aad850d0505a71e1f of the 90 second wait while trying to retrieve a serialized code from 1,500 codes. This is a high value contract that is currently being reviewed for renewal.
+
+This customer will eventually have 100,000+ of serialized codes. He's concerned about the long wait time to retrieve one code. 
+
+His message: can the DEV team look into the Serialized Codes page and see why it takes a really long time to generate results when searching by Brij ID or Serial No?  There are only 1500 codes in there currently, and it take 30s - 1m to return results, which is way too long, I can only imagine when we eventually have millions of codes imported
+
+What can be done to improve load times https://app.asana.com/1/1201107700666250/profile/1210873530051744? 
+
+Created from Slack: https://brijit.slack.com/archives/C02NSNNJLCR/p1770066302671519
+
+Comments:
+Mohammad Haris Ali: Hey https://app.asana.com/1/1201107700666250/profile/1208321057678838 just for the updates as its the S-2 added ticket to the Next Sprint Feature so it can be prioritized by https://app.asana.com/1/1201107700666250/profile/1212348644420736 in future sprint accordingly
+Stephanie Peters: Thanks https://app.asana.com/1/1201107700666250/profile/1201201865067203
+
+https://app.asana.com/1/1201107700666250/profile/1212348644420736 Benchmade is very concerned about the load time. He mentioned it again today. What can be done here to improve the time?
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1208321057678838we start a new sprint tomorrow and i pulled this ticket into that sprint. i can discuss it with the team in the morning and get it assigned to someone. agreed that this performance is unacceptable. i just tested it and it was very long on the first search then subsequent searches were all much faster.
+
+https://www.loom.com/share/708e6925db414fb1b2bd94bf37e446dc
+
+let's just let him know we are actively looking into the performance issue with the goal of releasing a fix in two weeks during the next release.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213101417994186
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please share the Dev and QA Dates?
+Muhammad Zahid: Dev completion: 9 Feb
+QA Completion: - 12 Feb
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358what's the QA completion dates?
+Muhammad Zahid: https://github.com/brij-it/BD-API/pull/545
+https://github.com/brij-it/client-v2/pull/3718
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 PR still not approved?
+Muhammad Zahid: https://drive.google.com/file/d/1W7ZIbLOv6dnq3qAVx7PBbhvREd2Z7Nw1/view?usp=sharing
+demo video
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 will check it today https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213227736526785
+Muhammad Zahid: https://github.com/brij-it/BD-API/pull/553
+https://github.com/brij-it/client-v2/pull/3722
+Final PRs
+Alina Arshad: discussion required on this item
+https://app.asana.com/1/1201107700666250/task/1213227742825963
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 This issue is still pending please take a look and get this resolved?
+https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213316480315411
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207663571492699 Please check and share the feedback?
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213270563243260
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358what's the status of the PR is this approved by https://app.asana.com/1/1201107700666250/profile/1210873530051744 or any comments, please let me know then we can able to move next?
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1207764933789358search and count issue is happening on prod
+https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213322635310283?focus=true
+https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213322635310277?focus=true
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213351669923633
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213351669923635
+
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1207764933789358 still issue on superadmin when deactivating the code
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213351678752375
+
+Alina Arshad: Verified on Prod
+https://www.loom.com/share/7af55ccaa5064dc6a11d0f40d003768c
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213351678752379
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213091933418986?focus=true
+
+============================================================
+
+Ticket: Bounding boxes
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+https://app.asana.com/0/profile/1210238684508769 - Benchmade called out that their images are getting cut off in the webapp. Can you take a look and see if the bounding boxes need to be enlarged? 
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1211390539582695
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/0/profile/1202106819309310 you are requested to check the reason here it should not snipped on any desktop resoultion type
+
+Thanks
+Mohammad Haris Ali: As per discussion with team, we can do it in this sprint as its a small Css change
+Mohammad Haris Ali: https://app.asana.com/0/profile/1207764933789358 please share updates on fixes?
+muhammad.zahid: https://app.asana.com/0/1201201865070370/1201201865070370 it is in progress. Required 2 hrs of work here
+Mohammad Haris Ali: as per discussion with https://app.asana.com/0/profile/1207764933789358 this issue is tricky to resolve also required extensive testing, will be target later or send it as hot-fix after prod release
+
+moving back in To Do list
+
+cc: https://app.asana.com/0/profile/1210873530051744
+muhammad.zahid: I am blocked on this ticket for responsive screens. Need to discuss this blocker with https://app.asana.com/0/profile/1210873530051744
+Mohammad Haris Ali: https://app.asana.com/0/profile/1207764933789358 please help to get this blocker discussed and get this resolve asap, thanks
+Mohammad Haris Ali: https://app.asana.com/0/profile/1207764933789358 share the latest updates?
+Danish Ashraf: I suppose, this issue is same as this one https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1210870337090886?focus=true
+Mohammad Haris Ali: https://app.asana.com/0/profile/1211832995940750 ok no problem how soon can we Dev complete and QA done?
+Danish Ashraf: Dev: 27 Nov, 2025
+QA: 28 Nov, 2025
+Danish Ashraf: Here is a demo video of fixes.
+https://www.loom.com/share/4cf59a001fa14e2d83bb8b28161f720c
+Mohammad Haris Ali: https://app.asana.com/0/profile/1211544608708780 please share the testing updates, is this working fine?
+maryam.kandhir@vqode.com: https://app.asana.com/0/profile/1211832995940750the preview image does not match the iPhone 17 display. Here are the screenshots. Please check this and discuss it with Sir Ali.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212202337487169
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212202337487173
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212202337487171
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212202337487175
+
+Mohammad Haris Ali: https://app.asana.com/0/profile/1208869185353698 as per discussion with https://app.asana.com/0/profile/1210873530051744 please check if this is not fixed you can just reopen it also its a P-3 low priority bug so https://app.asana.com/0/profile/1211832995940750can check once all sprint items completed and verified
+
+Thanks
+Danish Ashraf: Yes, sure. I will check it after completing high-priority tasks.
+Stephanie Peters: Can you please prioritize this  https://app.asana.com/1/1201107700666250/profile/1201201865067203? Benchmade brought it up again last week
+Mohammad Haris Ali: https://app.asana.com/0/1208321057909799/1208321057909799 Yes thats already planned for the next sprint, please let me know if we can wait for the next release would be fine?
+Stephanie Peters: https://app.asana.com/1/1201107700666250/profile/1201201865067203 yes, Feb 18 is fine. Thank you!
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA Dates?
+Muhammad Bilal Qamar: Dev Completion Date: 11-Feb-2026
+QA:- 12-Feb-2026
+Mohammad Haris Ali: Dotted line for iframe still pending https://app.asana.com/1/1201107700666250/profile/1210959074337052currently working on it
+Muhammad Bilal Qamar: PR: https://github.com/brij-it/client-v2/pull/3724
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1212348644420736 If we try to match the preview with the iPhone 17 size, the preview width gets distorted. I think we should keep the preview size the same as it currently is on prod.
+I’ve attached screenshots of prod and RC (before and after). Otherwise, this change could cause width issues for other brands in the preview.
+Befor (PROD)
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213251107223152
+
+
+RC (AFTER)
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213251107223154
+
+Muhammad Bilal Qamar: its fixed in rc and here is the screenshot it show cropper + preview + real iphone 17 pro device view and the image looks fine in all the places
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213295784340930
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211390539582687?focus=true
+
+============================================================
+
+Ticket: Improve save and load performance of Registration module
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Maryam
+
+Description:
+Task Description:
+The Registration module currently takes too much time to save changes and load data. This task focuses on improving the performance to ensure a smoother and faster user experience.
+Scope / Steps:
+    Analyze save operation performance for the Registration module
+    Identify bottlenecks causing slow load times
+    Optimize API calls, data handling, or UI rendering if required
+Expected Outcome:
+The Registration module should save and load efficiently within acceptable performance limits, without noticeable delays.
+
+Comments:
+Stephanie Peters: https://app.asana.com/1/1201107700666250/profile/1211544608708780for your reference here's a video of the long save time - it took 1 minute and 43 seconds to save https://app.getwiser.io/post_call/5328828238142867?clip_id=4826320514293084
+Ali Arshad: getwiser video:
+https://www.loom.com/share/f695e74c0faf43a9a3e355b238fa5eb0
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212703768970027?focus=true
+
+============================================================
+
+Ticket: Add Logs for Plan Downgrade Issue (Growth → Starter)
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+We are continuing to see a recurring issue where customer accounts that are set to the Growth plan are unexpectedly reverting to the Starter plan.
+
+Recent Example (Aug 25, 2025):
+
+Customer: Whitney Boyer
+
+Flow: Customer downloaded the Brij Shopify app → Account was set to Growth plan → Flags were updated in Super Admin
+
+Result: Account is now incorrectly listed as Starter
+
+
+The QA team has attempted to reproduce this multiple times but has not been able to replicate the behavior consistently. To address this effectively, we need to add comprehensive logging around plan assignments and flag updates.
+
+Objectives:
+
+Capture detailed logs during plan assignment and any updates via Super Admin.
+
+Include logs for:
+
+Initial plan assignment at account setup
+
+Any subsequent plan/flag updates in Super Admin
+
+Unexpected downgrades or overwrites
+
+
+Ensure logs include timestamps, customer ID/email, triggering event, and actor (system vs admin).
+
+
+Acceptance Criteria:
+
+Logging is implemented at all critical points where plan state can change.
+
+Logs are accessible in our central logging system (e.g., ELK, CloudWatch, Datadog).
+
+QA/Engineering can trace back full history of a customer’s plan assignment.
+
+Able to identify whether the downgrade was caused by a bug, a system process, or manual action.
+
+
+Slack Reference: 
+
+https://brijit.slack.com/archives/C02NSNNJLCR/p1756232707564059?thread_ts=1756232707.564059&cid=C02NSNNJLCR
+
+Comments:
+Mohammad Haris Ali: Following up on Zack’s suggestion regarding the plan downgrade issue. it would be nice if we tracking this for Sprint-C to implement the necessary logging. This will help us capture the root cause since the issue hasn't been reproducible in QA yet
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please share the Dev + QA Dates?
+Muhammad Zahid: Dev completion: 10 Feb
+QA Completion: - 11 Feb
+Muhammad Zahid: Changing estimation due to previous ticket delayed
+Dev completion: 12 Feb
+QA Completion: 13 Feb
+Alina Arshad: Events are not showing in OpenSearch. https://app.asana.com/1/1201107700666250/profile/1207764933789358is looking into it.
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1207764933789358Also, logs are not being recorded correctly in DB. The old profile and updated profile are showing the same values — for example, the package name remains the same even after changing the plan from Settings or the Brand Listing.
+Similarly, for the Update Dashboard Metrics, logs are either not being fetched, or if they are logged, they show the same result before and after saving.
+https://www.loom.com/share/ab35a58ceadb478fb64829c31ef42b20
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213261512963516
+
+Muhammad Zahid: https://app.asana.com/app/asana/-/get_asset?asset_id=1213288163180051
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1210979003661244?focus=true
+
+============================================================
+
+Ticket: Auth Pages UI Gets Disturbed
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+The auth pages layout becomes misaligned and visually disturbed. UI elements are not properly positioned, which affects the overall user experience.
+Environment:
+    Environment: (Staging 
+Steps to Reproduce:
+    Open the application.
+    Navigate to the Sign In or signup page.
+    Observe the layout and alignment of UI elements.
+Actual Result:
+The Auth pages layout is disturbed (misalignment of fields/buttons/content).
+Expected Result:
+All elements on the Sign In page should be properly aligned and responsive across all screen sizes and browsers.
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please help to get this resolved tonight and verified by https://app.asana.com/1/1201107700666250/profile/1207663571492699 and release it with Prod-V2
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 this ticket in wrong column, moving on staging as https://app.asana.com/1/1201107700666250/profile/1207663571492699 confirmed fixed is deployed
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213322536071945
+
+Alina Arshad: Verified on RC
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213322628897004
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213322628897006
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213322628897008
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213322628897010
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213261447845224?focus=true
+
+============================================================
+
+Ticket: Enable cache on BRIJ URLs with smart invalidation
+
+Section: Archived
+
+Dev: Ali Arshad
+
+Description:
+We need to implement cache to improve the load time of index.html file.
+In order to make this work 2 things are required:
+    Setup Lambda and SQS to replay the requests to redirect service in order to log events
+    Invalidate cache if the brand update settings, products or variants.
+
+For QAs:
+Verify that the change is product/variant details or brand settings reflect real time (possible delay 10 secs)
+Verify that events are getting logged properly, specially on Dynamic link experience types
+
+Comments:
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1202446395276917https://app.asana.com/1/1201107700666250/profile/1211544608708780 can you guys verify this on rc, we will be doing a hotfix for this. please make sure custom domains are also working fine. We need to verify all scenario with webapp, digitalhub, rebates and dynamic links
+Rebate and dynamic links are more critical.
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213199337733116?focus=true
+
+============================================================
+
+Ticket: Interim: schedule (time-based) until smart invalidation ships
+
+Section: Archived
+
+Dev: Ali Arshad
+
+Description:
+Problem: Very slow overall long-term performance of experiences in desktop and mobile. Need to cache all experience pages on a running interval.
+
+Ask: Add EventBridge + Lambda scheduled invalidation with agreed interval (e.g., 12 hours) and clear rollback plan.
+
+Acceptance criteria:
+    Schedule configured (12h agreed upon).
+    Documented tradeoffs and plan to remove once smart invalidation is live.
+
+
+Comments:
+Ali Arshad: 12 hrs schedule as been setup.
+Tradeoffs:
+    Users will see old title description & experience type for a max of 12 hrs, until the cache is reset.
+Smart invalidation:
+Once the smart validation is implemented, we can remove this logic from prod lightsail cron job
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213101417994174?focus=true
+
+============================================================
+
+Ticket: Implement Crash Alarms & Automated Notifications
+
+Section: Archived
+
+Dev: Ali Arshad
+
+Description:
+Description: The server is currently experiencing crashes due to unhandled TypeErrors (e.g., Cannot read properties of undefined (reading '_id')). To ensure platform stability and rapid response, we need to implement automated alerting for all ECS services.
+Technical Details from Logs:
+    Error: TypeError: Cannot read properties of undefined (reading '_id')
+    Location: utils.service.ts:725:74 within updateRegistrationModuleWhereUsed
+    Environment: Node.js v22.22.0 / Meteor
+Acceptance Criteria:
+    CloudWatch Alarms: Set up alarms for all ECS services to trigger on service flapping or task exit codes (non-zero).
+    Email Notification: Configure SNS/Alerting to send an automated email to alert@brij.it upon any service crash.
+    Slack Integration: * Create/Link a dedicated Slack channel (e.g., #ops-alerts or #dev-notifications).
+        Ensure crash logs or "Service Down" alerts are pushed to this channel in real-time.
+    Health Checks: Review ECS health check grace periods to prevent unnecessary alarm triggers during deployment.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213100802853405
+
+
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213100802853410
+
+Ali Arshad: channel created: #ecs-crash-notifications
+Ali Arshad: https://app.asana.com/app/asana/-/get_asset?asset_id=1213062820210824
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213100802853402?focus=true
+
+============================================================
+
+Ticket: Benchmade - purchase details
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+@stephanie I enabled the Purchase Details feature on the Registration Module, but the UX isn't great when you select 'Other'.  It is not abundantly clear that the customer needs to type something in the dropdown (now text) field.  Can we add some helper text or something here?
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212997160673764
+
+
+
+
+Created from Slack: https://brijit.slack.com/archives/D08R8QHE21M/p1769630086765939
+
+Comments:
+Jake Cable: Loom explaining the customer request and other problem i noticed around the editing of the Other option: https://www.loom.com/share/7a22d14552ec485c89000d579e1db1d6
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213098002281961
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA Dates?
+Muhammad Bilal Qamar: Dev Complete 13-Feb-2026
+QA:- 16-Feb-2026
+Muhammad Bilal Qamar: here are the PRs for these fixes
+1- https://github.com/brij-it/consumer-app-v2/pull/1654
+2- https://github.com/brij-it/client-v2/pull/3717
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213033427345942?focus=true
+
+============================================================

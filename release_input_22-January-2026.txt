@@ -1,0 +1,652 @@
+BRIJ Release Notes - BD 22-January-2026
+============================================================
+
+
+Ticket: Log Shopify customer delete webhooks
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+PROBLEM
+
+Go to the Developer Dashboard in Shopify and filter to logs with 408 error code. You'll see hundreds of requests to delete a customer from our system. We are ignoring these webhooks currently.
+
+REQUIREMENTS
+    log every customer removal request from Shopify so we can go back and check the email or phone we need to delete
+    Check if we have the user (by email and phone if both exist, ) ONLY for the specific brand identified by shopify
+        if we have the user FOR THAT BRAND, mark the request as a Brij user (true/false) so we know to delete that user for only that brand.
+            if it's for a different brand, brij=false (we won't delete anything)
+        if it's a Brij user within the specified brand, forward the requests to a new #deletion-requests slack channel
+            from here, we know to run the script manually once per sprint, with all customers requested over the last 2 weeks.
+    make sure we're responding to Shopify webhook with a success response after saving the log so they know we got the request.
+
+
+Comments:
+Muhammad Zahid: Dev Completion: 12 Dec
+QA Completion: 15 Dec
+Mohammad Haris Ali: https://app.asana.com/0/profile/1207764933789358also add the discussion remarks?
+Muhammad Zahid: https://app.asana.com/app/asana/-/get_asset?asset_id=1212461198184604
+
+Muhammad Zahid: https://app.asana.com/0/profile/1210873530051744 customer/redact is a GDPR webhook, where we need to define return url per app in shopify. We cannot register this webhook through admin api. cc https://app.asana.com/0/profile/1201201865067203
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212458039299828
+
+Muhammad Zahid: https://app.asana.com/0/profile/1207663571492699 we need to test order creation but staging don't have orders webhook. cc https://app.asana.com/0/profile/1201201865067203 https://app.asana.com/0/profile/1210873530051744
+Alina Arshad: https://app.asana.com/0/profile/1207764933789358https://app.asana.com/0/profile/1210959074337052 demo video is not attached and also  slack notification is missing.
+Mohammad Haris Ali: https://app.asana.com/0/profile/1207764933789358 please confirm how long the rectification will take and when its available for testing?
+Muhammad Zahid: https://app.asana.com/0/profile/1201201865067203 
+https://drive.google.com/file/d/1TLZNG287jHGHLXG3ITb50sMUYqHEyqCY/view?usp=drive_link
+this is new demo video of this ticket with fully notifications working
+Muhammad Zahid: https://app.asana.com/0/profile/1207663571492699 u can test it now. Take reference from video attached above
+Muhammad Zahid: https://github.com/brij-it/BD-API/pull/474
+https://app.asana.com/1/1201107700666250/profile/1210873530051744 shopify app prod app deployed. Please have a look at PR attached. cc https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207663571492699https://app.asana.com/1/1201107700666250/profile/1207764933789358 what's the status on this please if already verified on prod, kindly help to archive this issue?
+Alina Arshad: verified on prod
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212783174189423
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212783174189425
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212348917678275?focus=true
+
+============================================================
+
+Ticket: Auto-injection of UTM parameters for all external links
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Zoofee
+
+Description:
+Feature Described here: https://www.loom.com/share/fb94749e08c540b7b2ea0bf6e0cebd7f
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212536680963439
+
+
+1. New Settings Section 
+    Location: Experience Settings for all experience types.
+    Section name: Enable Link Tracking Parameters.
+    Within it, show three subsections:
+        Brij Parameters
+        UTM Parameters
+        Custom Parameter String
+ 
+Each subsection can be toggled on/off (if applicable) and saved per-experience.
+ 
+ 2. Brij Parameters 
+When enabled:
+    Automatically append the following query parameters to every external URL click from that experience:
+        brij_experience_id=<experience_id_or_slug>
+        brij_experience_name=<experience_name>
+        brij_experience_title=<experience_title>
+ 
+Dynamic behavior:
+    Values are dynamic per experience (based on that experience’s ID, name, and title).
+    Applied to all outbound URLs for that experience at click time.
+ 
+URL safety / encoding requirements:
+    Must not break the URL:
+        Replace spaces with underscores (e.g., "My Experience Name" → My_Experience_Name).
+        Strip or encode characters that are invalid in URLs (e.g., ?, #, etc.).
+    Implement a small helper function to:
+        Normalize strings (spacing → underscore).
+        Encode/escape unsupported characters to be URL-safe.
+    Ensure parameters are correctly appended whether or not the base URL already has existing query parameters:
+        Use ? if no query string exists.
+        Use & if query string already exists.
+
+
+For testing:
+
+    Test every special character in experience Name and Title
+    Test shopping module links still go to cart correctly
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/0/profile/1210959074337052 you are requested to take a look into this ticket?
+Muhammad Bilal Qamar: since it requires some CA changes as well so I've increase the estimation days from 2 to 3
+Madhur Jain: Hi https://app.asana.com/0/profile/1201107700691426, I have fixed the design and the prototype of the design here in this https://www.loom.com/share/a13521e56b84441b9c9387ecd5ba9d59. Let me know if you need any changes. 
+Figma link- https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=22677-577979&t=RUgb2TFeBFxpVNBn-11
+Eren Yar: https://app.asana.com/0/profile/1201107700691426 Next CA release isn't until Jan 7th (after the one today). Is that ok or do we need to call Sush to push a hot fix before then? I'm assuming this is for Lowe's, when would they need it?
+Mohammad Haris Ali: https://app.asana.com/0/profile/1210959074337052 kindly help to communicate the timelines for this ticket?
+Mohammad Haris Ali: 30th-Dec-2025 with QA https://app.asana.com/0/profile/1210959074337052 ETA
+Zack Morrison: https://app.asana.com/0/profile/1210238684508769 I spoke with https://app.asana.com/0/profile/1210873530051744 about this and he said that he would work on it during the holiday period. It is for Lowe's but I think Jan 7th should be okay for release date as we don't launch until mid Jan.
+Mohammad Haris Ali: Hey https://brijit.slack.com/team/U01FV4JLDMW https://brijit.slack.com/team/U08RG7MKYD9 i was reviewing the https://www.figma.com/proto/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=2-6034&t=UO6huRgkz4vDr5iZ-0&scaling=min-zoom&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=18591%3A456890&show-proto-sidebar=1 Design for the UTM parameters are expected to be configured under Experience Type Settings.
+ However, https://www.figma.com/proto/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=2-6034&t=UO6huRgkz4vDr5iZ-0&scaling=min-zoom&content-scaling=fixed&page-id=1%3A3&starting-point-node-id=18591%3A456890&show-proto-sidebar=1 also shows UTM parameters under Integration Settings SS attached
+ Could you please clarify whether the Integration Settings implementation is required as part of this ticket, or should the scope be limited to Experience Type Settings only?
+
+https://brijit.slack.com/archives/C02NSNNJLCR/p1766651047486639
+
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212587417341417
+
+Muhammad Bilal Qamar: Estimations:- 
+Dev complete date: 31-Dec-2025
+QA complete date:- 5-Jan-2025
+Muhammad Bilal Qamar: PRs for this feature:- 
+
+1- https://github.com/brij-it/client-v2/pull/3621
+2- https://github.com/brij-it/server-v2/pull/1282
+3- https://github.com/brij-it/shared-resources/pull/231
+4- https://github.com/brij-it/consumer-app-v2/pull/1581
+5- https://github.com/brij-it/consumer-app-microservice/pull/943
+Mohammad Haris Ali: Mr.Zack Suggested Point during Demo:
+BRIJ_Experience_ID should be slug ID
+Blank Parameter should not appear
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212637147733709
+
+Muhammad Bilal Qamar: Here is the PR for feedbacks:-
+
+https://github.com/brij-it/client-v2/pull/3632
+Mohammad Haris Ali: https://app.asana.com/0/profile/1211544608708780 fyi please this feature is deployed to staging on the BD side only, you can help to check and share the feedback,also PR pending ⚠️ from the C.A side and https://app.asana.com/0/profile/1210959074337052 will help to get this approved with https://app.asana.com/0/profile/1201107662944600 https://app.asana.com/0/profile/1202789802854117 then you can able to fully test end to end functionality but for now you can help to test the BD part 
+
+Thanks
+Maryam Afnan: BD side UI is verified
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1211544608708780https://app.asana.com/1/1201107700666250/profile/1202446395276917what's the status here is this already verified on prod then can we archive this ticket?
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212463672404335?focus=true
+
+============================================================
+
+Ticket: Allow organization permissions for AI Chat (sprint 84)
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Alina Arshad
+
+Description:
+add the AI Chat feature flag to the org superadmin screen
+turning this on creates org permissions where the user can query about any brand within their organization
+Wilterson already finished this and showed it at a demo day. Please review his work and push it through release.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1211980697913600
+
+
+
+
+Comments:
+Wilterson Garcia: Hey https://app.asana.com/0/profile/1201201865067203, can you assist with having this QA'd?
+Thanks
+Mohammad Haris Ali: https://app.asana.com/0/profile/1207663571492699 can you please help to verify this?
+Alina Arshad: blocked on this ticket as superadmin AI chat is not working for me. https://app.asana.com/0/profile/1210873530051744
+Ali Arshad: https://app.asana.com/0/profile/1207663571492699 plz test on rc
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211771101381195?focus=true
+
+============================================================
+
+Ticket: [HIGH PRIORITY] “Link Logo to Website” setting in Advanced Settings
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212623086460629
+
+Overview 
+Introduce a new configurable option called “Link Logo to Website” within the Advanced Settings panel for all variant and product experiences, across web apps and digital hubs.
+ 
+ Feature Details 
+    Setting Name: Link Logo to Website
+    Location: Advanced Settings panel for all variants and product experiences
+    Platforms: Web apps and Digital Hubs
+ 
+ Behavior 
+    When enabled, the logo will be hyperlinked.
+    The default link will be set to the Website Home Page defined in the Brand Settings panel.
+    The user can override this default and specify any valid URL.
+    If enabled, the URL field becomes required.
+    As with all variant settings:
+        The setting should support inheritance from parent experience.
+        The setting should be included in Export/Import functionality.
+    This feature should be enabled by default for all new experiences moving forward (*added by jake 1/4)
+ 
+ Export/Import Requirements 
+    A new column should be added to the export file named: Logo Link URL
+    If the setting is disabled, the column value should be blank
+    If the setting is enabled, the column should include the user-defined URL
+    During import:
+        If the field is blank, the UI should show the setting as unchecked
+        If populated, the setting should be enabled and the URL pre-filled
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212672964665619
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358that's the high priority for now please take a look with all the requirement and start working on it so we can develop and test accordingly, also communicate the Dev+QA Dates on this ticket?
+
+Thanks for support 👍
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212672964665622
+
+Muhammad Zahid: https://github.com/brij-it/client-v2/pull/3643
+https://github.com/brij-it/server-v2/pull/1286
+https://github.com/brij-it/shared-resources/pull/233
+https://github.com/brij-it/consumer-app-v2/pull/1593
+https://github.com/brij-it/consumer-app-microservice/pull/950
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358once it get approved please let us update?
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1211544608708780 Please share the progress on it any blocker in testing so let me know, we need to release this feature to prod as soon, many thanks for support
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212623086460626?focus=true
+
+============================================================
+
+Ticket: Email signup & Status page preview in Rebate experience/module
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Description
+Users can only see sms signup page preview right now, they never see email or status page.
+
+
+Requirements
+
+    Similar to unregistered and registered status buttons at the top of web app experiences, I'd like to make the buttons at the top of the signup module work.
+        remove Rebate button, it can't be used in signup module anyways
+            replace with "Signup Page" that already exists (moving it to left side)
+            When on Signup Page, it either shows SMS signup or Email signup pages depending on the method chosen in the module ("Email & Phone" method shows Email signup page)
+                Even for email method, if user is editing SMS consent fields in module, show the sms signup page (including sms legal text in advanced settings)
+        Add "Status Page" to right side tab,
+            When user chooses "Status Page" status at the top, the status page from CA shows
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212619184993572
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/0/profile/1210238684508769 here is the ticket requested by Mr.Zack please help to check and include for the next sprint feature
+
+Thanks
+Eren Yar: screenshots or video from your local environment please! thanks https://app.asana.com/0/profile/1210959074337052 for making progress this week!
+Mohammad Haris Ali: https://app.asana.com/0/profile/1210959074337052 kindly communicate Dev and QA dates on this? Thanks
+Muhammad Bilal Qamar: here is the PR for this feature:-
+https://github.com/brij-it/client-v2/pull/3633
+Muhammad Bilal Qamar: here is the Demo video of it!
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212290933129930?focus=true
+
+============================================================
+
+Ticket: "Urgent Hot-fix" Attached Modules Remain Collapsed in Preview Until Clicked
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Issue: When any module is attached, it does not automatically open inside the Preview. The module remains collapsed and only expands when the user manually clicks on that module.
+Steps to Reproduce:
+    Open an experience or page where modules can be attached.
+    Attach any module (e.g., Registration, Rebate, Discount, etc.).
+    View the module inside the Preview section.
+Expected Results:
+The attached module should be expanded and visible by default in the preview without requiring a manual click.
+
+Comments:
+Maryam Afnan: 
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212545182533812
+
+
+https://www.loom.com/share/1e950a5f8fa640c1a5e7314e8282c270
+Muhammad Bilal Qamar: https://app.asana.com/0/profile/1202789802854117 we have tested this in BD side the events are triggered and passing data to the preview service but CA is not responding accordingly (not opening the module). it may be because of the last version update that you guys did. so can you please look into it?
+Mohammad Haris Ali: https://app.asana.com/0/profile/1202789802854117 https://app.asana.com/0/profile/1201107662944600 kindly take a look and help to get this sorted Mr.Zack requested for the hot-fix release today
+Muhammad Bilal Qamar: https://app.asana.com/0/profile/1201107662944600https://app.asana.com/0/profile/1202789802854117 here you can see I just selected module and dispatch an event 
+{
+    "type": "setScreen",
+    "data": "current_module"
+}
+but CA preview is not reflecting the changes
+Muhammad Zahid: https://app.asana.com/0/profile/1211544608708780 can u please check it on rc.
+Maryam Afnan: https://app.asana.com/0/profile/1207764933789358 https://app.asana.com/0/profile/1202789802854117 When we navigate back from the modules, the Registration module opens automatically. This is not the expected behavior.
+https://www.loom.com/share/50675579398d4222b0e4fec3c85908b5
+Maryam Afnan: https://app.asana.com/0/profile/1207764933789358 The Registration module is still not opening in the preview.
+Mohammad Haris Ali: https://app.asana.com/0/profile/1211544608708780 as discussed https://app.asana.com/0/profile/1210959074337052 will assist in this issue onwards
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 need to check the breaking issue in variant
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212666866005578
+
+Maryam Afnan: verified
+https://www.loom.com/share/b909fef77661488990329f4b39dd74aa
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212533384394209?focus=true
+
+============================================================
+
+Ticket: Desktop View - Add White Logo Background
+
+Section: Archived
+
+Dev: Danish
+
+QA Cleared by: Maryam
+
+Description:
+CONTEXT
+
+original request (don't implement as stated here) - "Can we please make a change to the desktop view so that a brand can pick the background on which the logo will appear? The current set up is a white background but if a brand is using a white logo on the mobile view b/c of a dark background then it can't be seen in desktop. Benchmade is very annoyed by this."
+
+examples:
+Digital Hub serialized router in desktop mode (logo is on background image like mobile web apps)
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212509900818444
+
+How a web app experience looks in Preivew/CA, and where the checkbox is for desktop mode
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212509900818446
+
+How it looks in desktop mode with white background behind the logo (why they can't use their alternate white logo)
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212509900818448
+
+
+Request
+    When user turns on "Enable Desktop View" we should show a sub-setting nested under it labeled "Show White Background Behind Logo"
+        indent this sub-setting so it looks nested
+    ENABLE by default so it continues to show for brands that already have it
+    Update CA to use this new setting and remove the white oval around the logo when this new setting is OFF
+    Update preview in BD to match the setting - show white when on, background matches side menu color when off
+    run a migration for all experiences that have desktop enabled
+
+
+Comments:
+Eren Yar: Thanks https://app.asana.com/0/profile/1208321057678838 for relaying the message. can you provide screenshots of the experience in CA and BD so we know if this is alternate logo in advanced settings and exactly how it's showing, also the experience ID is helpful if one exists already. thanks
+Eren Yar: https://app.asana.com/0/profile/1210873530051744, this accidentally got moved to Ali's row during standup this morning when trying to drag tickets in kanban view between columns. It was assigned to https://app.asana.com/0/profile/1211832995940750 during sprint planning.
+Mohammad Haris Ali: https://app.asana.com/0/profile/1211832995940750kindly communicate Dev+QA dates on this please?
+Danish Ashraf: Dev: 05 Jan, 2026
+QA: 06 Jan, 2026
+Danish Ashraf: Here are the PRs for the BD side.
+https://github.com/brij-it/client-v2/pull/3635
+https://github.com/brij-it/server-v2/pull/1285
+Danish Ashraf: https://app.asana.com/0/profile/1201201865067203https://app.asana.com/0/profile/1201107662944600 here are the PRs, kindly review and approve these.
+https://github.com/brij-it/consumer-app-v2/pull/1583
+https://github.com/brij-it/consumer-app-microservice/pull/944
+https://github.com/brij-it/shared-resources/pull/232
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212461627311635?focus=true
+
+============================================================
+
+Ticket: [Bug] Block saving experience if Email is campaign communication channel and Email is not selected in sign up method 
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Rebate
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212356861710282
+
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212356861710284
+
+
+Requirements
+    check that sign up method support communication channel when saving the experience and show a red toast warning message if not.
+        if communication is "Email" or "Email & SMS", then signup method must be "Email & Phone".
+        "The Signup Method in the Rebate Signup Page Module does not support the Communication Channel in the Rebate Campaign Module. Please adjust either one and save again."
+
+
+Comments:
+Muhammad Bilal Qamar: here is the PR for this fix: 
+https://github.com/brij-it/client-v2/pull/3627
+Eren Yar: https://app.asana.com/0/profile/1210959074337052, can you share a screenshot of it from your local? thanks!
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1212629420109045
+
+Muhammad Bilal Qamar: here is the updated PR:- https://github.com/brij-it/client-v2/pull/3627
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212356861710279?focus=true
+
+============================================================
+
+Ticket: Add an Index for registrationModuleId in brij.users (Slow Queries)
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+A performance bottleneck has been identified in the brij.users collection. A common aggregation query used to fetch users by registrationModuleId is currently performing a full collection scan (COLLSCAN), leading to high CPU usage and slow response times,
+significant performance issue in your production environment (BRIJ-PROD). The logs show a Collection Scan (COLLSCAN) hitting over 1.9 million documents, resulting in a 7-second execution time for a relatively simple query.
+
+Technical Breakdown
+    Database/Collection: brij.users
+    Query Type: Aggregation ($match + $limit)
+    Impact: * Documents Examined: 1,905,623
+        Execution Time: 7,137ms (~7.1 seconds)
+        Plan Summary: COLLSCAN
+        Environment: BRIJ-PROD
+
+
+Success Criteria
+       Index is successfully applied to the PROD environment.
+
+
+
+Structure:
+{
+"pipeline": [
+{
+"$match": {
+"profile.productCollection.registrationModuleId": {
+"$eq": "?string"
+}
+}
+},
+{
+"$limit": "?number"
+}
+]
+}
+Sample Query:
+{
+"type": "command",
+"isFromUserConnection": true,
+"ns": "brij.users",
+"collectionType": "normal",
+"appName": "BRIJ-PROD",
+"queryShapeHash": "AB85DB594FC78E3614085C85845FC7C059C072672BB5BF91F9795E640245B848",
+"command": {
+"aggregate": "users",
+"pipeline": [
+{
+"$match": {
+"profile.productCollection.registrationModuleId": "yj8rT9WtaP4PX63wN"
+}
+},
+{
+"$limit": 10
+}
+],
+"cursor": {},
+"lsid": {
+"id": {
+"$binary": {
+"base64": "EYG/hKgaQY6K/W9DSrmojQ==",
+"subType": "04"
+}
+}
+},
+"$clusterTime": {
+"clusterTime": {
+"$timestamp": {
+"t": 1765496708,
+"i": 15
+}
+},
+"signature": {
+"hash": {
+"$binary": {
+"base64": "clK/DV1zvHDefK9k1B2yjDXKXYQ=",
+"subType": "00"
+}
+},
+"keyId": 7516920451424059394
+}
+},
+"$db": "brij"
+},
+"planSummary": "COLLSCAN",
+"planningTimeMicros": 207,
+"keysExamined": 0,
+"docsExamined": 1905623,
+"cursorExhausted": true,
+"numYields": 436,
+"nreturned": 0,
+"planCacheShapeHash": "3059F7AA",
+"queryHash": "3059F7AA",
+"planCacheKey": "0B63B602",
+"queryFramework": "classic",
+"reslen": 224,
+"locks": {
+"Global": {
+"acquireCount": {
+"r": 438
+}
+}
+},
+"readConcern": {
+"level": "local",
+"provenance": "implicitDefault"
+},
+"writeConcern": {
+"w": "majority",
+"wtimeout": 0,
+"provenance": "customDefault"
+},
+"storage": {
+"data": {
+"bytesRead": 11102223516,
+"timeReadingMicros": 1154202
+},
+"timeWaitingMicros": {
+"cache": 254
+}
+},
+"cpuNanos": 6543345119,
+"remote": "52.22.41.75:47684",
+"protocol": "op_msg",
+"queues": {
+"ingress": {
+"admissions": 1
+},
+"execution": {
+"admissions": 437
+}
+},
+"workingMillis": 7137,
+"durationMillis": 7137,
+"v": "8.0.16",
+"isTruncated": false
+}
+
+
+
+
+Comments:
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1210959074337052 I have done this in prod, plz do same in staging and rc and close the ticket:
+profile.productCollection.registrationModuleId: 1
+Muhammad Bilal Qamar: Hereis the PR for this
+https://github.com/brij-it/BD-API/pull/477
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212442124311378?focus=true
+
+============================================================
+
+Ticket: Chat History by Brand ID
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Alina Arshad
+
+Description:
+Currently I see all of my chat history, regardless of which brand I'm impersonating.
+
+History should be unique per Brand ID and User ID combination
+
+For example, when I'm not impersonating anyone, I should only see chats done on the Superadmin login (which is my user eren@brij.it and NO impersonated brand ID)
+
+When I impersonate Skullcandy organization, I should see chats done while user ID = eren@brij.it but brand ID = Skullcandy Org.
+
+Same for brands under an org
+
+Same is true for brand Org users, they should see different chats as they impersonate their own brands under the org (skullcandy, gozney, equity, etc.) and one unique history when no brand is impersonated.
+
+Comments:
+Alina Arshad: https://app.asana.com/0/profile/1210873530051744  Chats from impersonated brands appear in Superadmin view
+user:alina@brij.it
+brand impersonation: outeredge, New brand
+Environment: rc
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212677490425457
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212253954863223?focus=true
+
+============================================================
+
+Ticket: Search by email not working in Registration listing
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+Search functionality in the Registration listing does not work correctly when searching by email. Even when a matching record exists, the system displays “No record found.”
+
+Steps to Reproduce:
+    Go to the Registration listing page.
+    Enter an existing email address in the search field.
+    see no results.
+
+Expected Results:
+The registration record matching the searched email should be displayed in the listing instead of showing “No record found.”
+
+Comments:
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1211544608708780 plz verify in rc
+Maryam Afnan: verified
+https://www.loom.com/share/fa29642f28a44454ba0f62c3c33e57b2
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212694341790824
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212669908396485?focus=true
+
+============================================================

@@ -1,0 +1,914 @@
+BRIJ Release Notes - BD 05-March-2026
+============================================================
+
+
+Ticket: (Hot-Fix) Template settings changes (logo/theme overrides) do not apply immediately when converting template to experience
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+When converting a template into an experience, changes made (such as removing the title subtitle, alternate logo, customized buttons, or disabling theme overrides) do not apply immediately. or The UI does not update in real time after saving. The changes only take effect after closing and reopening the settings modal or reloading the experience.
+Steps to Reproduce:
+    Open Template Library.
+    Select a template and convert it into an experience.
+    Change the title or subtitle
+    Go to Advanced Settings.
+    Uncheck options such as:
+        Alternate logo
+        Customized secondary module buttons
+        Override theme settings
+    Save the changes.
+    Observe the preview/design.
+    Close the modal and reopen it.
+Actual Result:
+    Logo and theme override changes do not update immediately after saving.
+    UI still shows the old logo and colors.
+    Changes only appear after closing and reopening the settings modal (or re-entering the editor).
+Expected Result:
+    When Advanced Settings are updated and saved, the preview and design should update immediately.
+    Logo removal and theme override changes should reflect in real time without requiring a reopen or refresh.
+https://www.loom.com/share/39abbfecdda94197a0ca2bea341a5f06
+
+Comments:
+Maryam Afnan: RC verified
+https://www.loom.com/share/feb77fdee829456bb2e7c9c4df00013d
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213371536942951
+
+Maryam Afnan: Prod verified
+https://www.loom.com/share/45531ef11a8148bc817ddd37c3e4215a
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213371536942958
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213351713580456?focus=true
+
+============================================================
+
+Ticket: (Hot-Fix) 2. Duplicate templates are created when Save is clicked multiple times during the initial save
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+When creating a template for the first time, repeatedly clicking the Save button while the initial save request is still in progress results in duplicate template entries. This does not happen after the template has been saved once.
+Steps to Reproduce:
+    Create a new template.
+    Click Save for the first time.
+    While the save process is still in progress (before it completes), click the Save button multiple times.
+    Check the template listing.
+Actual Result:
+    Multiple duplicate templates are created.
+Expected Result:
+    Only one template should be created, even if the Save button is clicked multiple times.
+    Save button should be disabled or show a loading state during the initial save request.
+Notes:
+    After a template is saved once, clicking Save multiple times does not create duplicates.
+    The issue only occurs during the first save operation.
+https://www.loom.com/share/6fa4d08ec5a046c0b856aff1bc008e87
+
+Comments:
+Mohammad Haris Ali: Hey https://app.asana.com/1/1201107700666250/profile/1212348644420736 added the Current Sprint Tag DB11 (Late Addition) for investigation on it
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213353280164611
+
+Muhammad Zahid: Dev completion: 19 Feb
+QA Completion: 20 Feb
+Muhammad Zahid: https://github.com/brij-it/client-v2/pull/3738
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213351700898593?focus=true
+
+============================================================
+
+Ticket: Error occurs while saving Superadmin Settings for brand "alinatestforbrij12" on RC
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description: 
+An error is thrown when attempting to save the Superadmin settings for the brand "alinatestforbrij12" on the RC environment. The settings are not saved successfully.
+ 
+ Steps to Reproduce: 
+    Login to RC as Superadmin.
+    Impersonate the brand "alinatestforbrij12".
+    Navigate to Superadmin Settings.
+    Make any changes (or keep existing settings).
+    Click on Save.
+ 
+ Expected Result: 
+Settings should be saved successfully without any error message.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213418557833909
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213418557833911
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207663571492699 https://app.asana.com/1/1201107700666250/profile/1210959074337052 kindly confirm is this resolved then can we move?
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 will help to check once all the sprint task completed also this is for specific brand only so required time to check and investigate
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210873530051744
+Muhammad Bilal Qamar: here is the PR for this fix: https://github.com/brij-it/server-v2/pull/1329
+
+Root cause: After RC import, Google Sheet IDs are deleted from form/review modules and registrationSheetId is cleared. When updateUserProfile is called, syncGoogleSheetPermissions runs and GET_GOOGLE_SHEET_PERMISSION fails because those sheets don't exist. The .catch() only logs and implicitly returns undefined, then tries to call .filter() on undefine
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to review
+Alina Arshad: Verified 
+https://www.loom.com/share/1ccde10440d54d6e926fb95a5e2f3da9
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213536162230495
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213418557833906?focus=true
+
+============================================================
+
+Ticket: 6. Historical Data Migration Script for Events in Dashboard Abbreviation (Next Sprint DB11-Mar.4)
+
+Section: In Prod - QA to Verify
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+
+While capturing location and address in brij, till now we used full name of state, but now we have to move to abbreviations. So for historical data we need to change state from full name to 2 letter abbreviations. We need to write migration/nodejs script to update state inside customer and inside events as well.
+    Customer profile
+    Overview events
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1212348644420736 here is the ticket for Dashboard historical data migration requested yesterday, please help to include in the Next Sprint-DB-11 accordingly
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210873530051744
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please share the Dev + QA dates?
+Muhammad Zahid: Dev completion: 26rd Feb
+QA completion: 2nd March
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 need to consult on the grouping realted stuff with https://app.asana.com/1/1201107700666250/profile/1210873530051744 and gap to minmize the lag
+Alina Arshad: state abbreviation is not showing on the revenue charts https://app.asana.com/1/1201107700666250/profile/1207764933789358
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213497260943157
+
+Alina Arshad: Verified for old records
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213497260943169
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213497260943171
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213497260943173
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213507540936288
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213507540936290
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207663571492699 if verified then can we move to Archived?
+Alina Arshad: Waiting for sir  https://app.asana.com/1/1201107700666250/profile/1210873530051744 to run the script on prod
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207663571492699 FYI Please 8.5 days so you can check around 17 Mar 2026 for follow up and verification purpose
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213589313584942
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213242665063874?focus=true
+
+============================================================
+
+Ticket: Optimize Content Loading & Refactor"tagGetCount"
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Problem Statement:
+The platform is currently experiencing noticeable latency and slow response times when opening the "Experience" configuration modal. Analysis of the network logs shows that the system is triggering redundant or deprecated calls (e.g., tagGetCount)
+Acceptance Criteria (AC)
+    Refactor Method Logic: Replace the tagGetCount call with a relevant
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213195995636722
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213195995636719
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1212348644420736 We need to prioritize this for the next Sprint DB11
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210873530051744
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA dates?
+Mohammad Haris Ali: As per discussion https://app.asana.com/1/1201107700666250/profile/1210959074337052 help to target it today
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 will assist https://app.asana.com/1/1201107700666250/profile/1210959074337052 to show the call
+also will target to complete it today
+Mohammad Haris Ali: max tomorrow will get this cleared https://app.asana.com/1/1201107700666250/profile/1210959074337052
+Muhammad Bilal Qamar: here is the PR:-https://github.com/brij-it/client-v2/pull/3769
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213195995636714?focus=true
+
+============================================================
+
+Ticket: Scan events missing when multiple experiences are opened simultaneously in the same browser
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description: 
+When multiple experiences are opened simultaneously in the same browser, scan events are not being recorded properly. Some scan events are missing from the dashboard 
+ Steps to Reproduce: 
+    Open 3 4 Experience in the same browser
+    Check scan events in dashboard .
+ Expected Result: 
+All scan events should be recorded and displayed correctly.
+ Actual Result: 
+Some scan events are missing when multiple experiences are open in the same browser.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213261832650001
+
+
+
+
+Comments:
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1207663571492699 plz test this on rc
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1210873530051744 the issue is still happening
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213505631641641
+
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1207663571492699 this is fixed on our side. 
+ATM CA is giving error, We need a follow up ticket for CA microservice.
+{"message":"Scan already logged (rate-limited)"}
+Alina Arshad: follow up ticket
+https://app.asana.com/1/1201107700666250/project/1201710713637868/task/1213497260943146?focus=true
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213261832649997?focus=true
+
+============================================================
+
+Ticket: [High Priority] Delete customer (from Firebase)
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Requirements 
+delete a customer:
+    remove user button (currently unlinks all registrations - customer still exists)
+        change behavior of button: check for other brands then it deletes firebase user account
+        this would also delete all of their completed registrations
+        confirm they want to do that - type email in again
+            prompt user: deleting customer is permanent, please export customers data first (re-edit this)
+        no going back
+        we need to log user who deleted it
+    dont delete user if in other accounts, we would only remove the registrations. we should prompt user to let them know this is not a permanent delete.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213341824015722
+
+
+
+----------------------------------------
+
+
+Description: We get a lot of requests from Denis and customers, primarily Gozney, to delete a profile that registered incorrectly so they can register again (or we can on their behalf using the old data, but with corrected email for example)
+
+Importantly deleting a customer in this way should NOT delete the customer profile in Brij entirely. For example, if a user registers a product in both Brand A and Brand B, even if an admin for Brand A deletes that user they should still show up in the customer table for Brand B.
+
+ISSUE: admins currently can soft delete "customers" from the table but this still conflicts with firebase, so the change needed is to make it compatible with firebase.
+
+Value:
+This will save Devs time from deleting users in DB, and Denis time from talking about it and following up in slack. Once we have a Customer API & MCP, this will be a great endpoint to help brand support teams remove users from within their other systems like slack/chatgpt.
+
+Questions:
+    maybe start as Super Admin feature only for now until we validate the flow for Denis, then open up to brands to do?
+        yes, superadmin only to start
+    Can we also add audit logging to see who was deleted when, to help with accidental deletions?
+
+Problem Scenario 1 - wrong email
+    Consumer Email is entered wrong in experience
+    Consumer or Brand reports issue to support
+    Denis manually registers the consumer again using their same form info, but with the corrected email
+    Sush HARD deletes user in firebase & user and registration in database
+        admins can soft delete from database, but this still conflicts with Firebase when trying to re-register/use the account
+    Brand deletes bad data in any external system, like Klaviyo or Google Sheet
+
+Problem Scenario 2 - wrong experience
+    Consumer chose wrong experience to register 
+    Consumer or Brand reports issue to support
+    Sush HARD deletes user in firebase & user and registration in database
+        admins can soft delete from database, but this still conflicts with Firebase when trying to re-register/use the account
+    Denis manually registers the consumer again using their same form info, but with the corrected experience
+    Brand deletes bad data in any external system, like Klaviyo or Google Sheet
+
+**Highest Priority - Problem Scenario 3 - User can't complete registration
+    Consumer initiates - email & experience are correct
+    Consumer can't finish/submit registration (many various bugs we can't reproduce)
+    have no solution today to finish outside of developer fixing one off issue
+        Would like admin to complete form & upload receipt to trigger Registration Submission event & status change to pending.
+        Completed/active registration properties are editable, but not pre-submission.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1211674426702245
+
+
+These suggestions from Sush MAY be requirements to allow CA registration from BD via API in firebase:
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1210789735167807
+
+
+OPTIONS/IDEAS
+    Update existing soft delete to be compatible with firebase
+    Add hard delete functions to BD
+        only w/ audit log and only for super admins
+    Edit info (edit email, or edit experience) & rerun all automations as if the registration just happened with the new email and/or experience
+        soft delete old data in Brij but send new events?
+
+Scenario 3 options
+    fill out form in admin side + upload receipt
+    impersonate user in CA to register on their behalf in case the user already exists and gets a magic link - this allows skipping the magic link as an admin.
+        How would we block the brand from seeing the customer's other brands? would have to limit this to only superadmins from Brij. this doesn't give brands the power they want though.
+
+
+NOTES FROM 2/2/26 MEETING
+    How can we create a customer delete button for superadmins?
+        let's build an API to delete customer so we can use this in Zendesk w/ a custom button, or eventually 
+        We NEVER WANT to delete a customer if they are in multiple brand accounts
+            need to update customer deletion script to check if customer exists in other brands, and block deletion
+            Also check for multiple registrations & ask to confirm deletion
+
+
+Comments:
+Eren Yar: examples from just the last couple weeks of needing to delete users:
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1210741828968883
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1210741828968885
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1210741831497724
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1210741831497726
+
+Eren Yar: https://app.asana.com/0/profile/1201107662944600, when you help denis by deleting users, what all are you deleting? can we get a list of actions to see if we want to productize your scripts? Trying to figure out if we even need to delete these users, and if so, what all needs to be done. Thanks!
+Jake Cable: delete a customer:
+    remove user button (currently unlinks all registrations - customer still exists)
+        change behavior of button: check for other brands then it deletes firebase user account
+        this would also delete all of their completed registrations
+        confirm they want to do that - type email in again
+            prompt user: deleting customer is permanent, please export customers data first (re-edit this)
+        no going back
+        we need to log user who deleted it
+        1 sprint of work
+
+delete a registration: 
+  -  already have this ✅
+    customer would need to reregister
+
+register on behalf of a an existing user:
+    button from BD to impersonate customer
+    user enters BrijID for experience
+    register on users behalf
+        not logged in, so no magic link
+    2 sprints of work
+
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1212348644420736 add text for prompts
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA dates?
+Muhammad Bilal Qamar: Dev Complete Date: 26-Feb-2026
+QA:- 2nd March 2026
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 need to check with https://app.asana.com/1/1201107700666250/profile/1210873530051744 to set the environment variable and require to consult on technical consideration
+Muhammad Bilal Qamar: here are the PRs for this feature:
+
+BD-API:- https://github.com/brij-it/BD-API/pull/575
+Client-V2:- https://github.com/brij-it/client-v2/pull/3750
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please confirm if the above PR's approved then can we proceed with the deployment?
+Mohammad Haris Ali: Environment variable issue https://app.asana.com/1/1201107700666250/profile/1210959074337052 don't have right to update consult with https://app.asana.com/1/1201107700666250/profile/1210873530051744
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1212348644420736, for now, we have hidden this delete functionality for Brand, Team Member, and Organization roles. This functionality is only available for Super Admin. The Super Admin can also impersonate a brand and use this functionality if needed.
+cc: Sir https://app.asana.com/1/1201107700666250/profile/1210873530051744 https://app.asana.com/1/1201107700666250/profile/1210959074337052
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1211544608708780 https://app.asana.com/1/1201107700666250/profile/1210959074337052 why are we hiding from brand users? the  point of the ticket is that we dont want to do this for them anymore. restricting to super admins means a dev doesnt have to do it but someone else at Brij does, but the goal is to give brands the ability to manage this themselves.
+Jake Cable: ohhh - i can see now in the longer details of this ticket it mentions just starting with super admins, which is probably causing confusion, but we definitely want brand users to be able to manage this themselves.
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1208903919023918?focus=true
+
+============================================================
+
+Ticket: Hide Experience Type Filter from Dashboard
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description: 
+Remove the functionality of the Experience Type filter from the Dashboard.
+ 
+Currently, the Experience Type feature is not functional, but the filter is still visible in the Dashboard. Since it is not being used, it should be hidden from the UI.
+ 
+ 🔁 Steps to Reproduce: 
+    Go to Superadmin Settings
+    Enable Customizable Metrics
+    Navigate to the Dashboard
+    Click on the Filter
+    Observe the Experience Type filter option
+ 
+ ❌ Current Behavior: 
+The Experience Type filter is visible in the Dashboard filter section, even though the functionality is not active.
+ ✅ Expected Behavior: 
+The Experience Type filter should be hidden/removed from the Dashboard until the functionality is implemented.
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please help to fix in this sprint-DB-11 also we won't push back to sprint-E as this is the priority 
+
+Thanks
+Alina Arshad: Verified on rc
+https://www.loom.com/share/35b68252f80d4fff9a56c27662757459
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213505626677335
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213454095826336?focus=true
+
+============================================================
+
+Ticket: Differentiate between Your Modules and Template Modules in Module Dropdown
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Suggestions Feedback by Mr.Zack
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213446939146311
+
+Latest Changes: https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=43644-302054&t=dgpdVzoqF0YxsYqa-4
+
+Problem: need to differentiate between customer modules and template modules in menu within experiences.
+    Use chips design (not nested menus)
+    Your Modules (on left) Templates (on right)
+        note this is different from the design
+    Your Modules are all the customer created modules within a brand account
+    Templates are all of the modules a customer inherits if/when they use templates from template library
+    Can only have one chip selected at a time
+    Selecting a chip shows the modules associated with that category
+    We should default to Your Modules chip being selected, except ...
+    ... If customer has not created any of their own modules, but has inherited template modules, we should default to Templates chip being selected 
+    We should probably put this behind a feature flag so the chips don't show up before we put templates in the template library.
+
+Design Link Figma:
+
+https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=37805-686833&t=mcY8XAot0rIY6AJ6-0
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213419383454927
+
+
+
+
+Comments:
+Jake Cable: initial proposed designs (just for reference): https://www.loom.com/share/91bc48bb5624495c9dd3caa9fb31ad75
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213028966674812
+
+Mohammad Haris Ali: Thanks https://app.asana.com/1/1201107700666250/profile/1212348644420736 for the reference here, i can see the 2 recomeded designs for differentiating between Your Modules and Template Modules in the module dropdown
+Which design is currently finalized for implementation?
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210873530051744
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213098002281883
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213098002281949
+
+Muhammad Zahid: design is not final. can't estimate. Right now keeping 4 days as a rough estimate
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please share the Dev + QA dates?
+Muhammad Zahid: Dev completion: 25th Feb
+QA completion: 27th Feb
+Muhammad Zahid: Figma design provided by designer team.
+https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=37805-686833&t=mcY8XAot0rIY6AJ6-0
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213447058023649
+
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213446939146308
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to review the PR, Thanks
+Muhammad Zahid: https://app.asana.com/1/1201107700666250/profile/1211544608708780 for now there is no feature flag added. Need to discuss this feature flag with https://app.asana.com/1/1201107700666250/profile/1212348644420736 first then we can implement it. I don't think it is required now btw.
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213028966674805?focus=true
+
+============================================================
+
+Ticket: All templates in library are showing the warranty icon
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Problem: Currently all templates in the library are showing the warranty icon next to the title for brands.
+
+Solution: the icon we show in the library to brands should match the type of template we built, which would be the icon of the first module in the template.
+
+Loom: https://www.loom.com/share/586f80dae9714ff4844f5ad2dca9130b
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213419000851489
+
+
+
+
+Comments:
+Maryam Afnan: RC verified
+https://www.loom.com/share/928cdf8b4a7a4d41bb63fa6f7d12d121
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213419000851480?focus=true
+
+============================================================
+
+Ticket: Website visit event incorrectly includes full URL with UTM parameters
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+**Context:**
+When a “WEBSITE_VISIT” engagement event is triggered, the event payload currently includes the full URL with UTM parameters (e.g., `?utm_source=...`). This  pollutes tracking with redundant query parameters.
+
+**Acceptance Criteria:**
+- “WEBSITE_VISIT” events must preserve only the **base URL** (domain + path).
+- UTM and other tracking parameters should be stripped before event submission.
+- No data loss for required fields (product, tag, user, event type, etc.).
+
+
+**Repro Steps:**
+1. Open any Brij experience and click on extrnal link URL containing UTM parameters (e.g., `?utm_source=google&utm_medium=cpc`).
+2. Trigger a “WEBSITE_VISIT” event (see Network tab → `/events` call).
+3. Observe in payload: `url` includes full UTM query string.
+4. Expected behavior: `url` should contain clean version without UTM parameters.
+
+**Test Notes:**
+- Validate that events correctly show stripped URLs in payload.
+- Confirm that data pipeline (Amplitude/Klaviyo) receives clean URL values.
+- Cross-check multiple campaigns with different UTM variations.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212716751230345
+
+
+
+
+Comments:
+Zoofee: I'd say if it's going to hold up the release then don't worry about it. If it's a 30min fix then fine we can remove.
+
+Zack's comments
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA dates?
+Mohammad Haris Ali: Dev Complete: 26th-Feb-26
+QA: 27th-Feb-26
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052almost done with it will going to create PR 1:00 PM PKT
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1213463238967088
+
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/consumer-app-v2/pull/1688
+Mohammad Haris Ali: share it with https://app.asana.com/1/1201107700666250/profile/1202789802854117
+Alina Arshad: will check this after CA release
+Mohammad Haris Ali: Thanks for the confirmation https://app.asana.com/1/1201107700666250/profile/1207663571492699 please acknowledge us accordingly after C.A release
+Alina Arshad: Verified on prod
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213591581692340
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213591581692342
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212719370630451?focus=true
+
+============================================================
+
+Ticket: Add Hubspot ID to Brand Profile in BD
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+    add field to popup called "Hubspot ID"
+        make field required to save the popup when editing
+        It's ok for multiple brands to have the same hubspot ID (like all skullcandy accounts will have 1 hubspot id)
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212909899090753
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA dates?
+Mohammad Haris Ali: As per discussion https://app.asana.com/1/1201107700666250/profile/1210959074337052 help to target it today
+Muhammad Bilal Qamar: PR: https://github.com/brij-it/client-v2/pull/3756
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213438773139878
+
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1212348644420736 do we need to include the HubSpot ID in the V2 export?
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1207663571492699 this is a good callout. we can add it as a separate ticket and do it in a later sprint.
+Alina Arshad: Ticket for v2 export
+https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213454095826357?focus=true
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212909899090754?focus=true
+
+============================================================
+
+Ticket: Editing template module name updates original module name in Registration module
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+In the Registration module, when the name of a template-based module is edited, the change is also reflected in the original module that is associated with the brand. This behavior is incorrect, as template edits should not affect the original module.
+Steps to Reproduce:
+    Open a brand that uses a Registration module created from a template.
+    Edit the name of the template module.
+    Save the changes.
+    Navigate to the original module associated with the brand.
+Actual Results:
+The original module’s name is updated to match the edited template module name.
+Expected Results:
+Editing the template module name should only update the template instance. The original module associated with the brand should remain unchanged.
+https://www.loom.com/share/61b84da3c97c402691e9242f26a6b36e
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212782603735757
+
+
+
+
+Comments:
+Muhammad Zahid: Dev completion: 20 Feb
+QA completion: 23 Feb
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to review and share the feedback on the above PR, Thanks for support
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212782603735750?focus=true
+
+============================================================
+
+Ticket: Discount Module Template Not Saving and Showing “Incomplete” Popup
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Issue: The discount module template does not save successfully. On attempting to save, an “Incomplete” popup is displayed, even when all required fields appear to be filled.
+Steps to Reproduce:
+    Navigate to the Discount Module Templates section.
+    Create or edit a discount module template.
+    Fill in all required fields.
+    Click Save.
+Expected Results:
+The discount module template should save successfully without showing the “Incomplete” popup when all mandatory fields are completed
+
+Comments:
+Maryam Afnan: 
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 as you already done in this Sprint so changing Sprint tag from F-April 1 to DB11 Mar-4 also consider as New Ticket, please check the number of days set=1 if any conflict then share it with me?
+
+https://app.asana.com/1/1201107700666250/profile/1211544608708780 please take a look and share your feedback?
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210873530051744 https://app.asana.com/1/1201107700666250/profile/1212348644420736
+Maryam Afnan: verified 
+https://www.loom.com/share/ba447d5685834224b40b63b5d3f1904d
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212471183376791?focus=true
+
+============================================================
+
+Ticket: 504 error when scanning template experience slug in CA app
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+when scanning the slug of a template experience in the CA app, the page does not load and keeps showing a loading state. Eventually, it results in a 504 Gateway Timeout error.
+Expected Result:
+The template experience should load successfully in the CA app after scanning the slug without errors.
+Steps to Reproduce:
+    Open the CA app
+    Scan the slug of any template experience.
+    Observe that the app keeps loading.
+    After some time, it throws a 504 error instead of rendering the template experience.
+Browser: Chrome
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1211529925466291
+
+
+
+
+Comments:
+Muhammad Zahid: Dev completion: 19 Feb
+QA Completion: 23 Feb
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 will raise PR in next 2 hours expected 12:30 PM PKT
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211529925466288?focus=true
+
+============================================================
+
+Ticket: Remove registration from hover state of templates in template library
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Problem: in the template library, when you hover over a template with registration required, it shows the placeholder for registration in the list. This is not desirable, since it is not a module we added to the template.
+
+Requirement: we should never show the registration module in the hover state of a template in the template library. 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213266852024378
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 can you please share the PR link here and get this approved by https://app.asana.com/1/1201107700666250/profile/1210873530051744
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213266852024373?focus=true
+
+============================================================
+
+Ticket: Sync issues w/ Experiences in RC: Custom domain synced to RC and experiences/modules not getting synced to RC
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Problem: In some cases we seem to be copying custom domains over to experiences on RC. 
+    We should not be using production custom domains. 
+    We should only use RC links for RC exeperiences. No exceptions.
+    See https://www.loom.com/share/a9d3d50245ca4267b8a7d198e63f6f03
+
+Problem 2: We have the opposite issue with at least Forms & Surveys module. We are not copying that module over to RC from production and it is breaking automation tests. 
+    We definitely want to make sure we are syncing Forms & Survey modules from prod to RC.
+    We have observed the problem with that module but we should ensure all modules are syncing correctly within an experience.
+    We should also make sure the settings/configuration of experiences are still correctly syncing from prod to RC. 
+        Exception: as noted above, do not sync custom domains to RC.
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please share the Dev + QA dates?
+Muhammad Bilal Qamar: Dev Complete Date: 27-Feb-2026
+Muhammad Bilal Qamar: here are the PRs for this ticket
+
+https://github.com/brij-it/server-v2/pull/1322
+https://github.com/brij-it/client-v2/pull/3753
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213130875923275?focus=true
+
+============================================================
+
+Ticket: Page Refreshes and Redirects to Dashboard on Screen Resize + Mobile Restriction Not Triggering in Real-Time
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+📝 Description: 
+When opening any internal page (e.g., Experiences page or Profile Setup page) and resizing/squeezing the screen to a smaller width, the page automatically refreshes and redirects to the Dashboard instead of staying on the current page.
+ 
+Additionally, the mobile/desktop restriction message for small screens does not appear in real-time. It only appears after manually refreshing the page.
+ 
+ 🔄 Steps to Reproduce: 
+    Login to the platform
+    Navigate to:
+        Experiences page or
+        Profile Setup page
+    Resize the browser window to a smaller screen width
+    Observe the behavior
+ 
+ ❌ Actual Result: 
+    Page refreshes automatically
+    User is redirected to the Dashboard
+    Mobile/desktop restriction message does not appear immediately
+    Restriction only shows after manually refreshing the page
+ 
+ ✅ Expected Result: 
+    User should remain on the current page
+    Mobile/desktop restriction message should appear instantly when screen width becomes restricted (without needing refresh)
+
+https://www.loom.com/share/21980961dec34f54bb3d655b9a9ba1a8
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Please communicate Dev+QA dates?
+Mohammad Haris Ali: As per discussion https://app.asana.com/1/1201107700666250/profile/1210959074337052 help to target it today
+Muhammad Bilal Qamar: here is the PR for this fix:-
+https://github.com/brij-it/client-v2/pull/3757
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to check the PR for approval and feedback
+Alina Arshad: Verified on RC for mac 
+https://www.loom.com/share/1e66ab2870f24b4d8f61866c5eb53961
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213454095826347
+
+For windows
+https://www.loom.com/share/61ac7099b4f544d2b6fc49933bba16f7
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213351678752357?focus=true
+
+============================================================
+
+Ticket: Give limited ECS access to Developers and QA
+
+Section: Archived
+
+Dev: Ali Arshad
+
+Description:
+There should be a role that contains access to ECS, EC2 for only Staging and RC and that role should be assigned to devs/QAs so they can have better visibility. I We should avoid everyone having access to production containers and machines.
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213166093193595?focus=true
+
+============================================================
+
+Ticket: Drawer opens automatically in preview on Add Detail page
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+In the preview, the drawer opens automatically even when the user is on the Add Detail page. This behavior is incorrect and only becomes normal after refreshing the preview.
+Steps to Reproduce:
+    Open an experience and go to the Add Detail page in preview.
+    Observe the drawer behavior.
+    Refresh the preview page.
+Actual Result:
+    Drawer opens automatically on the Add Detail page.
+    UI does not behave as expected until the preview is refreshed.
+Expected Result:
+    Drawer should remain closed on the Add Detail page unless the user manually opens it.
+    Preview should load in the correct state without requiring a refresh.
+https://www.loom.com/share/b16adaf6b1eb456fa94694e70cb7f7c5
+
+Comments:
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1207764933789358 here are the replication steps for this issue
+Go to the new experience 
+Drag a module (example: Custom module)
+when we drag the module the drawer open in the preview 
+then close the pop up 
+and open any experience it will show a blank white preview 
+here is the loom for this
+https://www.loom.com/share/23d5570ac0dd49e495675e4f4e720c30
+Mohammad Haris Ali: https://app.asana.com/0/1211544696407869/1211544696407869 Chnages deployed by https://app.asana.com/0/1210873530156163/1210873530156163, kindly test and share the feedback?
+
+Thanks
+Maryam Afnan: verified
+https://www.loom.com/share/9e0f46affdfc495bba2ae3d2fb6ab357
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213566443767263
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213413505732790?focus=true
+
+============================================================

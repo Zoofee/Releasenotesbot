@@ -1,0 +1,1001 @@
+BRIJ Release Notes - BD 12-January-2026
+============================================================
+
+
+Ticket: Analytics Loads Slowly and Queues Requests Instead of Cancelling Previous Calls
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Issue Observed: 
+    Analytics dashboard takes a long time to fully load.
+    If the user applies a filter (e.g., Brand Status) while metrics are still loading, the system waits for the first request to complete before starting the second one.
+    when we're on the General Analytics page and the data hasn't fully loaded, then nevigate to the Analytics Rebates, it fails to load as well.
+    This causes noticeable delays and makes the dashboard feel unresponsive.
+ 
+ Expected Result: 
+    Analytics should load faster.
+    When a new filter is applied during ongoing loading, the previous request should be cancelled, and only the latest request should be processed immediately.
+ 
+ Repro Steps: 
+    Login and navigate to the Analytics section.
+    Wait for the dashboard to begin loading (metrics will load in sequence).
+    Before it fully loads, quickly apply a filter (e.g., Brand Status or Experience).
+    Observe:
+        The dashboard delays updating the data.
+        It first completes the initial (now irrelevant) request, then starts the new one.
+    Expected: The new filter request should cancel the ongoing request and process immediately.
+
+
+
+Comments:
+Alina Arshad: https://app.asana.com/0/profile/1207764933789358 it should show loader if its fetching data
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1211135468164289
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 please help to check and communicate an ETA over it
+Muhammad Zahid:     Moving Dashboards 100% to graphql
+    cancelling old requests
+    moving advance analytics apis to graphql from https://app.asana.com/1/1201107700666250/profile/1201107662944600 's service and debug to improve it.
+Dev completion: 14th Jan
+QA Completion: 19th Jan
+cc https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Muhammad Zahid: https://github.com/brij-it/client-v2/pull/3658
+https://github.com/brij-it/BD-API/pull/486
+https://github.com/brij-it/server-v2/pull/1293
+Approvals required for these PRs
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207663571492699 kindly help to check and share your feedback
+Muhammad Zahid: https://github.com/brij-it/client-v2/pull/3664
+https://github.com/brij-it/BD-API/pull/495
+Approval required for these PRs
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1210925069097416?focus=true
+
+============================================================
+
+Ticket: V2 Export Issues - mismatch in data with dashboard
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+We’ve identified a couple of issues in the export data from the Brand Listing view:
+    Brand Status Mismatch:
+    The exported brand status is not appearing correctly. It does not match the actual status shown in the Brand Listing UI. Please review and ensure the status field reflects accurate and up-to-date values.
+    Subscription ID Malfunction:
+    The Subscription ID for brands associated with an organization is either missing or incorrect in the export.
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1210473507149735
+
+Mohammad Haris Ali: for point#1 this issue not replicated by https://app.asana.com/0/profile/1201107662944600 or https://app.asana.com/0/profile/1207764933789358 over the meeting multiple times, https://app.asana.com/0/profile/1207663571492699 you are requested to check and share your feedback on it in a complete report
+
+Thanks
+Alina Arshad: Mismatch in  the Engagements and Revenue count
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1210509025929952
+
+Alina Arshad: Mistmatch in Rebate submission count
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1210509025929956
+
+Mohammad Haris Ali: Export should be matched as per results
+Mohammad Haris Ali: https://app.asana.com/0/profile/1207764933789358 as per discussion with https://app.asana.com/0/profile/1201107662944600 over the meeting we need to target in this sprint
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 kindly communicate Dev and QA dates?
+Muhammad Zahid: Dev Completion: 16th Jan
+QA Completion: 20th Jan
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 you are requested to confirm if the mis-matched is realted to the time-zone?
+Alina Arshad: this issue still pending
+https://app.asana.com/1/1201107700666250/profile/1207764933789358https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212767889228127?focus=true
+Alina Arshad: Verified on RC
+https://www.loom.com/share/070c247305354097a76f1addcb7262a5
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212911534892754
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1210473503090214?focus=true
+
+============================================================
+
+Ticket: [High Priority] Visible horizontal scroll for carousal
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Currently when creating custom content with carousals in the rich text editor, there is not a visual identifier that you can scroll. Lowes is asking us to have a scroll bar or something other UI component that makes it obvious you can scroll left to right and back.
+
+Since this is in the rich text editor, I basically want to understand what is easily possible:
+
+    can this be done with only CSS when we generate the HTML or do we need to use javascript?
+    is it possible to do dots navigation like https://claude.ai/public/artifacts/41ba1626-0533-4ac2-9307-3ad50e1bdf28or would we need to use an old style scrollbar (again can we use just CSS)?
+    would we need to add a custom button in the rich text editor to do this if we have to use javascript. 
+
+i mostly want to understand what is possible and the least amount of effort and then we can formalize the requirements. 
+
+Comments:
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/consumer-app-v2/pull/1590
+Muhammad Bilal Qamar: here is the demo for this
+Ali Arshad: plz verify on mobile devices
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 what's the final Dev and QA dates on it please?
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 need to discuss technical changes realted to CSS with https://app.asana.com/1/1201107700666250/profile/1210873530051744
+Muhammad Bilal Qamar: here is the latest PR for this fix!
+https://github.com/brij-it/consumer-app-v2/pull/1590
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1210959074337052 can you add a brief description of the actual fix to this ticket? i don't see it anywhere. thanks!
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212876010199071
+
+https://app.asana.com/1/1201107700666250/profile/1211544608708780changes deployed confirmed by arqam, please help to check and share your feedback 
+
+Thanks
+Muhammad Bilal Qamar: here is the demo video for this
+https://www.loom.com/share/9ba1872844a444fe85f1acdea7bc0815
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212870376932262
+
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1212870376932266
+
+this is the custom class that we need to give to particular brand whoever wants this horizontal scroll bar
+
+class="custom-horizontal-scroll"
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212660585290732?focus=true
+
+============================================================
+
+Ticket: Customer Username from Form Global Property Not Displaying on Customer Popup
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Description:
+When a brand collects the Customer Username through a Form Global Property (e.g., via registration via Consumer app the username data is successfully captured and visible in the  form responses. However, it does not appear in the customer popup  
+Steps to Reproduce:
+    Log in to Brij and impersonate a brand that uses a form with a Global Property for “Customer Username.”
+    Navigate to the Forms & Survey module and confirm the property exists and is mapped to customer details.
+    Submit a registration via CA
+    Go to Customers › Registrations for that brand.
+    Click on the customer row to open the Customer Popup (profile drawer).
+    Observe that the username field is missing or empty in the popup, even though it exists in the backend form data.
+
+Expected Behavior:
+    The Customer Username captured from the form’s Global Property should be displayed in the Customer Popup under the appropriate field.
+    The data should sync consistently between form responses, customer profile, and API response for customer details.
+
+Actual Behavior:
+    The Customer Username is successfully saved in the form submission and visible in admin form responses.
+    It is not displayed in the customer popup or 360-view panel.
+    API response for the popup may be missing the username field or referencing an incorrect property key.
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/0/profile/1210959074337052 as per discussion with https://app.asana.com/0/profile/1210873530051744 kindly help to take a look and communicate an ETA to resolve this issue?
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1211908629723417
+
+https://brijit.slack.com/archives/C02NSNNJLCR/p1762793989459059
+Danish Ashraf: https://app.asana.com/0/profile/1201201865067203 and https://app.asana.com/0/profile/1202446395276917 I have debugged the BD app, and there is no bug. Because we are showing firstName and lastName based on the "allowed" flag, which must be true rather than false. So, the CA team must look into why these fields are having false values in "allowed" field.
+
+Here you can see the database screenshot.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1211935488787870
+
+
+That's why these fields are empty from the API.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1211935488787872
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 kindly communicate Dev and QA dates?
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 need to check and clarify for the first and last name consent false, please consult with https://app.asana.com/1/1201107700666250/profile/1210873530051744 and https://app.asana.com/1/1201107700666250/profile/1201107662944600 regarding
+Mohammad Haris Ali: Latest Updates:
+https://app.asana.com/1/1201107700666250/profile/1210959074337052 discussion required with https://app.asana.com/1/1201107700666250/profile/1202789802854117
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/consumer-app-microservice/pull/953
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1211544608708780 any testing feedback on it?
+Maryam Afnan: still doing testing
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211648476687478?focus=true
+
+============================================================
+
+Ticket: Duplicate columns and missing values in CSV and Google Sheet export
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+When exporting data to CSV or Google Sheet:
+    Some columns appear duplicate like (Name,Retail channel etc).
+    Review global properties like (Review Title, Review upload etc) appear as column headers but their values are not populated.
+Steps to Reproduce:
+    Navigate to the Registration page and  export section.
+    Export data as CSV and/or Google Sheet.
+    Open the exported file and inspect columns.
+Expected Result:
+    No duplicate columns in the export.
+    All global properties that appear as headers should have corresponding values.
+Actual Result:
+    Duplicate columns are visible in the export.
+    Global properties show as headers but the values are empty.
+    
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212354534906206
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212354534906208
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 kindly communicate Dev and QA dates?
+Muhammad Zahid: Dev Completion: 15th Jan
+QA Completion: 19th Jan
+Muhammad Zahid: Review module if attached with registration module, responses are not saved inside user object.
+Muhammad Zahid: https://app.asana.com/app/asana/-/get_asset?asset_id=1212805203292348
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 As per discussion over standup, you are requested to create a new ticket with all your new findings related to it and attach a link here, thanks
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212354534906203?focus=true
+
+============================================================
+
+Ticket: Optimize Slow Rebate Aggregation Query (High Latency)
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Description
+Our rebate search/listing query is currently causing significant performance degradation. The query is performing a full collection scan (COLLSCAN) of 1.9M documents, resulting in execution times exceeding 66 seconds.
+Current Stats:
+    Execution Time: 66.7 seconds
+    Documents Examined: 1,905,065
+    Documents Returned: 101
+    Strategy: COLLSCAN (No index used)
+
+The Problem
+The current pipeline structure is inefficient:
+    Empty Match: It starts with {$match: {}}, which loads everything.
+    Early Unwind: It $unwinds the rebateCollection array before filtering by brandId or rebateStatus. This prevents the engine from using indexes effectively.
+    Memory Sort: Sorting happens after the unwind on a massive dataset.
+
+Proposed Fixes1. Move Filtering to the Top
+We must filter the documents before we $unwind. If a user document doesn't contain the requested brandId within its array, we shouldn't even look at it.
+2. Create a Multikey Index
+We need a compound index on the fields inside the profile object to support the filter and the sort. Run this command:
+
+Acceptance Criteria
+     Implement the compound index on the users collection.
+    Refactor rebates.service.ts to place the $match stage before $unwind.
+    Verify using .explain("executionStats") that the totalDocsExamined is close to the nReturned.
+    Query execution time should be < 500ms.
+
+
+Structure
+Sample Query
+Possible location
+{
+"pipeline": [
+{
+"$match": {}
+},
+{
+"$project": {
+"_id": true,
+"username": true,
+"profile": {
+"rebateCollection": true,
+"phoneNumber": true,
+"userPermissions": true,
+"location": true
+}
+}
+},
+{
+"$unwind": {
+"path": "$profile.rebateCollection"
+}
+},
+{
+"$match": {
+"$and": [
+{
+"profile.rebateCollection.brandId": {
+"$in": "?array<?string>"
+}
+},
+{
+"profile.rebateCollection.rebateStatus": {
+"$in": "?array<?string>"
+}
+}
+]
+}
+},
+{
+"$sort": {
+"profile.rebateCollection.rebateInitiationDate": -1
+}
+},
+{
+"$lookup": {
+"from": "users",
+"as": "profile.rebateCollection.brandId",
+"localField": "profile.rebateCollection.brandId",
+"foreignField": "_id",
+"let": {},
+"pipeline": [
+{
+"$project": {
+"_id": true,
+"profile": {
+"brandName": true
+}
+}
+}
+]
+}
+},
+{
+"$lookup": {
+"from": "smsModules",
+"as": "campaignData",
+"localField": "profile.rebateCollection.campaignId",
+"foreignField": "_id",
+"let": {},
+"pipeline": [
+{
+"$project": {
+"_id": true,
+"name": true,
+"campaignDate": true,
+"rebateTerms": true,
+"rebateAmount": true
+}
+}
+]
+}
+},
+{
+"$project": {
+"_id": true,
+"campaignData": {
+"$arrayElemAt": [
+"$campaignData",
+"?number"
+]
+},
+"tagData": {
+"$arrayElemAt": [
+"$tagData",
+"?number"
+]
+},
+"rebate": "$profile.rebateCollection",
+"user": "$_id",
+"createdAt": "$createdAt",
+"phoneNumber": "$profile.phoneNumber",
+"userPermissions": "$profile.userPermissions"
+}
+}
+]
+}
+{
+"type": "command",
+"isFromUserConnection": true,
+"ns": "brij.users",
+"collectionType": "normal",
+"appName": "BRIJ-PROD",
+"queryShapeHash": "C8B23236088A46BD8D0FEB3CDEF92A341D8428AD1CEB9200CA27E65EE655A44A",
+"command": {
+"aggregate": "users",
+"pipeline": [
+{
+"$match": {}
+},
+{
+"$project": {
+"profile.rebateCollection": 1,
+"profile.phoneNumber": 1,
+"profile.userPermissions": 1,
+"profile.location": 1,
+"_id": 1,
+"username": 1
+}
+},
+{
+"$unwind": "$profile.rebateCollection"
+},
+{
+"$match": {
+"profile.rebateCollection.brandId": {
+"$in": [
+"wuJYC3wYK7pqzbm2u"
+]
+},
+"profile.rebateCollection.rebateStatus": {
+"$in": [
+"REBATE_INITIATION",
+"REBATE_SUBMISSION",
+"REBATE_APPROVAL",
+"REBATE_DENIAL",
+"REBATE_PAYOUT",
+"REBATE_COMPLETED"
+]
+}
+}
+},
+{
+"$sort": {
+"profile.rebateCollection.rebateInitiationDate": -1
+}
+},
+{
+"$lookup": {
+"from": "users",
+"localField": "profile.rebateCollection.brandId",
+"foreignField": "_id",
+"pipeline": [
+{
+"$project": {
+"_id": 1,
+"profile.brandName": 1
+}
+}
+],
+"as": "profile.rebateCollection.brandId"
+}
+},
+{
+"$lookup": {
+"from": "smsModules",
+"localField": "profile.rebateCollection.campaignId",
+"foreignField": "_id",
+"pipeline": [
+{
+"$project": {
+"_id": 1,
+"name": 1,
+"campaignDate": 1,
+"rebateTerms": 1,
+"rebateAmount": 1
+}
+}
+],
+"as": "campaignData"
+}
+},
+{
+"$project": {
+"campaignData": {
+"$arrayElemAt": [
+"$campaignData",
+0
+]
+},
+"tagData": {
+"$arrayElemAt": [
+"$tagData",
+0
+]
+},
+"rebate": "$profile.rebateCollection",
+"user": "$_id",
+"createdAt": "$createdAt",
+"phoneNumber": "$profile.phoneNumber",
+"userPermissions": "$profile.userPermissions"
+}
+}
+],
+"cursor": {},
+"lsid": {
+"id": {
+"$binary": {
+"base64": "ZcjGa9RYS361qhk0Om1wug==",
+"subType": "04"
+}
+}
+},
+"$clusterTime": {
+"clusterTime": {
+"$timestamp": {
+"t": 1765489305,
+"i": 8
+}
+},
+"signature": {
+"hash": {
+"$binary": {
+"base64": "xejgXkB11NdfGiuxi+Zw8PFvJGs=",
+"subType": "00"
+}
+},
+"keyId": 7516920451424059394
+}
+},
+"$db": "brij"
+},
+"planSummary": "COLLSCAN",
+"planningTimeMicros": 382,
+"cursorid": 6840454789476075520,
+"keysExamined": 202,
+"docsExamined": 1905065,
+"hasSortStage": true,
+"numYields": 3475,
+"nreturned": 101,
+"planCacheShapeHash": "0CA82BBF",
+"queryHash": "0CA82BBF",
+"planCacheKey": "6F21F693",
+"queryFramework": "classic",
+"reslen": 219769,
+"locks": {
+"Global": {
+"acquireCount": {
+"r": 5955
+}
+}
+},
+"readConcern": {
+"level": "local",
+"provenance": "implicitDefault"
+},
+"writeConcern": {
+"w": "majority",
+"wtimeout": 0,
+"provenance": "customDefault"
+},
+"storage": {
+"data": {
+"bytesRead": 11088421474,
+"timeReadingMicros": 55310961
+},
+"timeWaitingMicros": {
+"cache": 6361
+}
+},
+"cpuNanos": 13418597545,
+"remote": "52.22.41.75:49532",
+"protocol": "op_msg",
+"queues": {
+"ingress": {
+"admissions": 1
+},
+"execution": {
+"admissions": 5955,
+"totalTimeQueuedMicros": 170
+}
+},
+"workingMillis": 66698,
+"durationMillis": 66698,
+"v": "8.0.16",
+"isTruncated": false
+}
+https://github.com/brij-it/BD-API/blob/7d64b4a1314085adb3fc314595eb6be6ea652b1c/modules/rebates/rebates.service.ts#L173
+
+
+
+
+Comments:
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/BD-API/pull/478
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1212825062103841
+
+Now we are using flat_rebates collection instead of users one and I've created the necessary indexes here. also i see there was one external export api that were using the old aggregation pipeline with users collection so I've updated that as well with flat_rebates collection.Going to attach postman collections for testing that api.
+Muhammad Bilal Qamar: here is the postman for this
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212442124311374?focus=true
+
+============================================================
+
+Ticket: Purchase channel filter is not working correctly on customer listing
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+When applying the Purchase Channel filter on the Customer Listing, the system incorrectly displays all registrations of a customer—even those that do not match the selected channel. If a customer has multiple registrations and only one matches the filter, then only the matching registration should appear, but currently all their registrations are shown.
+
+Steps to Reproduce:
+    Open the Customer Listing page.
+    Apply a Purchase Channel filter (e.g., Web, Retail, POS, etc.).
+    Identify a customer with multiple registrations, where at least one matches the selected channel and others do not.
+    Observe the results.
+
+Actual Result:
+All registrations of that customer are displayed—even the ones that do not match the selected Purchase Channel filter.
+Expected Result:
+Only the registrations that match the selected Purchase Channel should be displayed. Non-matching registrations should be hidden.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212356876182701
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 and https://app.asana.com/1/1201107700666250/profile/1207663571492699 need to discuss on it as its not repro for bilal, once meeting done please share the meeting notes today accordingly?
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/client-v2/pull/3656
+Alina Arshad: verified on rc
+https://www.loom.com/share/49334b4add744d939120900ba199c4e6
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212356876182694?focus=true
+
+============================================================
+
+Ticket: Custom Domain Not Applied to Registration Export and Google Sheet Experience URLs
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description 
+When a user adds and configures a custom domain in Brij, the Experience URLs for Registration Export and Google Sheet continue to display the default brij.it domain.
+
+ Steps to Reproduce 
+    Go to Settings → Custom Domain.
+    Add and successfully configure a valid custom domain.
+    Navigate to Customer Listing.
+    Check the Export and Google Sheet Experience URLs.
+    Observe the domain used in the URLs.
+ Actual Result 
+The Export and Google Sheet URLs continue to use brij.it instead of the configured custom domain.
+ Expected Result 
+After a custom domain is added and configured, all Experience URLs, including Export and Google Sheet, should use the custom domain.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212401146715682
+
+
+
+
+Comments:
+Muhammad Bilal Qamar: Here is the PR for this fix!
+
+https://github.com/brij-it/BD-API/pull/481
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1212742447540185
+
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1210959074337052 need RC for this as registration export is not working on staging
+Alina Arshad: verified on rc
+https://www.loom.com/share/ba592f98c87341acb4c0195bfdbb8d5d
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212401146715679?focus=true
+
+============================================================
+
+Ticket: Performance Optimize Slow MongoDB Aggregation in brij.users (COLLSCAN)
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+The production environment is experiencing slow queries on the brij.users collection. The aggregation pipeline used to count users with active rebate collections is currently performing a full collection scan (COLLSCAN), leading to high CPU usage and long response times (~6.4 seconds).
+Root Cause Analysis
+    Plan Summary: COLLSCAN
+    Documents Examined: 1,903,213
+    Duration: 6,456ms
+    Data Read: ~11GB
+    Issue: There is no index supporting the $match filters on the nested fields within profile.rebateCollection.
+Query Details
+Namespace: brij.users Pipeline:
+
+
+Acceptance Criteria
+       Apply the index to the brij.users collection in the staging environment
+
+
+Structure:
+{
+"pipeline": [
+{
+"$match": {
+"$and": [
+{
+"profile.rebateCollection.0.rebateId": {
+"$exists": "?bool"
+}
+},
+{
+"profile.rebateCollection": {
+"$exists": "?bool"
+}
+},
+{
+"profile.rebateCollection.campaignId": {
+"$exists": "?bool"
+}
+}
+]
+}
+},
+{
+"$group": {
+"_id": "?number",
+"n": {
+"$sum": "?number"
+}
+}
+}
+]
+}
+Sample Query:
+{
+"type": "command",
+"isFromUserConnection": true,
+"ns": "brij.users",
+"collectionType": "normal",
+"appName": "BRIJ-PROD",
+"queryShapeHash": "73CD2EB3DDA1C39010259025DE6DEEFBD801BAB5B7A5EE3F285DA99470288E9F",
+"command": {
+"aggregate": "users",
+"pipeline": [
+{
+"$match": {
+"$and": [
+{
+"profile.rebateCollection.0.rebateId": {
+"$exists": true
+}
+},
+{
+"profile.rebateCollection": {
+"$exists": true
+}
+},
+{
+"profile.rebateCollection.campaignId": {
+"$exists": true
+}
+}
+]
+}
+},
+{
+"$group": {
+"_id": 1,
+"n": {
+"$sum": 1
+}
+}
+}
+],
+"cursor": {},
+"lsid": {
+"id": {
+"$binary": {
+"base64": "p6Rab+9WTqK3hXGFbAG4KQ==",
+"subType": "04"
+}
+}
+},
+"$clusterTime": {
+"clusterTime": {
+"$timestamp": {
+"t": 1765467535,
+"i": 2
+}
+},
+"signature": {
+"hash": {
+"$binary": {
+"base64": "9PSxS6QdOAwIzoVZ3i6U8nF4ggs=",
+"subType": "00"
+}
+},
+"keyId": 7516920451424059394
+}
+},
+"$db": "brij"
+},
+"planSummary": "COLLSCAN",
+"planningTimeMicros": 144,
+"keysExamined": 0,
+"docsExamined": 1903213,
+"cursorExhausted": true,
+"numYields": 371,
+"nreturned": 1,
+"planCacheShapeHash": "F4526503",
+"queryHash": "F4526503",
+"planCacheKey": "3921E91F",
+"queryFramework": "classic",
+"reslen": 248,
+"locks": {
+"Global": {
+"acquireCount": {
+"r": 384
+}
+}
+},
+"readConcern": {
+"level": "local",
+"provenance": "implicitDefault"
+},
+"writeConcern": {
+"w": "majority",
+"wtimeout": 0,
+"provenance": "customDefault"
+},
+"storage": {
+"data": {
+"bytesRead": 11061568932,
+"timeReadingMicros": 964879
+},
+"timeWaitingMicros": {
+"cache": 62
+}
+},
+"cpuNanos": 6165546986,
+"remote": "10.10.27.34:33826",
+"protocol": "op_msg",
+"queues": {
+"ingress": {
+"admissions": 1
+},
+"execution": {
+"admissions": 384
+}
+},
+"workingMillis": 6456,
+"durationMillis": 6456,
+"v": "8.0.16",
+"isTruncated": false
+}
+
+
+
+
+Comments:
+Jake Cable: https://app.asana.com/0/profile/1210959074337052 https://app.asana.com/0/profile/1201201865067203 how many days work do we estimate for this ticket?
+Muhammad Bilal Qamar: PR: https://github.com/brij-it/BD-API/pull/478
+Muhammad Bilal Qamar: I've added the index here . so i think the testing will not required here since its a database side change!
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212442124311381?focus=true
+
+============================================================
+
+Ticket: Date changes automatically after saving Rebate Campaign
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+When we set the start date to 14 and the end date to 15 in Rebate Campaign and save it, after closing and reopening the popup, the end date changes to 16 automatically.
+Expected Result:
+The end date should stay as the one saved by the user (15).
+Steps to Reproduce:
+    Open Rebate Campaign.
+    Set Start Date 14 august, End Date 15 august.
+    Save the campaign.
+    Close the popup and reopen it.
+    See the date has changed. (changes differently, either start or end, depending on your time zone.
+
+Eren Testing - For me, no matter what date I select the start date goes back 1 day, like what steph is saying in the comments. As soon as I close the popup it shows the start date one day back in the module table and if i open the popup again it's the day before. something is wrong with time zones.
+
+
+TO DO
+
+    update campaign date range to be 2 fields
+        match the purchase details date range (but add time selector)
+        ensure clicking year and month show change the selector to show years or months
+        show time selector under calendar
+        ensure time is shown in date field, with AM/PM
+        ensure field is editable if they don't want to use the date picker. for example, they can type 2030 instead of clicking it in the calendar popup.
+        both dates are required fields to save module
+        tell the user their timezone and show saved time in users time zone (save in DB as UTC and convert both on update and fetch
+
+Design:
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212653798922612
+
+
+Prototype (must navigate to campaign date fields):
+https://www.figma.com/make/USZ8wUhiLNPPzyrFa9uM46/Rebates---CA---BD?fullscreen=1&t=HxwTEbFTGpxy0Sey-1
+
+PrimeNG library: https://primeng.org/datepicker
+
+PrimNG Example Screenshot:
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212636443078476
+
+
+Almost exact design already being done in purchase details advanced setting in web app registrations, just missing time & user time zone:
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212636443078478
+
+
+
+
+Comments:
+maryam.kandhir@vqode.com: 
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212496109700044
+
+Mohammad Haris Ali: https://app.asana.com/0/profile/1210238684508769 please confrim if we dropped any other low priority sprint ticket and include this one for rectification in sprint-86 or can include this for future sprint release? Thanks
+Mohammad Haris Ali: we need to change the time selector and also time-zone, required design
+Eren Yar: Goal is to add time selector to the UI and above the field show the user their time zone so they know the time they pick is for their time zone.
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 kindly communicate Dev and QA dates?
+Muhammad Bilal Qamar: Dev Complete: 14-Jan-2026
+QA:- 15-Jan-2026
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/client-v2/pull/3657
+Muhammad Bilal Qamar: here is the demo video
+https://www.loom.com/share/c445fd34467c4b59aadd6848987984df
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212825062103837
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211044787721980?focus=true
+
+============================================================
+
+Ticket: Deleted Experiences are visible in Analytics experience filters
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+Deleted experiences continue to appear in the Analytics experience filter dropdown, even after they have been removed from the Experiences.
+Steps to Reproduce:
+    Create an experience.
+    Delete the created experience.
+    Refresh the Analytics page.
+    Open the Experience filter dropdown.
+Expected Result:
+Deleted experiences should not appear in the Analytics experience filters.
+Actual Result:
+Deleted experiences are still visible and selectable in the Analytics experience filters.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212903224454506
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 you are requested to take a look, we need to give a hot-fix today?
+Alina Arshad: Verified 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212975505433995
+
+https://www.loom.com/share/695cf5eb434848fe86cc9ddb3afa0da0
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212903224454503?focus=true
+
+============================================================

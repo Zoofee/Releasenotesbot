@@ -1,0 +1,802 @@
+BRIJ Release Notes - BD 04-February-2026
+============================================================
+
+
+Ticket: Expose Endpoints for Shopify Webhooks GDPR
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Main Task Description
+
+Summary This task covers the implementation of mandatory GDPR webhooks required by Shopify for app compliance. These endpoints ensure that we properly handle data deletion and data access requests from merchants and customers.
+Need to create Endpoint for the below mentioned
+
+Webhooks (GDPR Compliance):
+    Shop/redact
+    customers/data_request
+
+Please check the sub-task for the further details
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212662174560201
+
+Muhammad Zahid: Dev completion: 26 Jan 2026
+QA Completion: 30 Jan 2026
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 once the PR approve please proceed with the deployment?
+Alina Arshad: Verified the customers/data_request request and now waiting for the Shop/redact notification. As, we need to wait 48 hours to receive the notification for this request.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213036118903500
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213036118903502
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212662174560197
+
+============================================================
+
+Ticket: Experience Data Leakage Across Brand Accounts During Impersonation (tab issue)
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+There is a caching/session persistence issue when switching between brands or toggling impersonation modes. When a user duplicates a tab and changes the brand context (or cancels impersonation), the UI continues to display data from the previous brand context, leading to data cross-contamination.
+Issue Link/Context: Slack conversation from Lisa Smith regarding RYTHM/SENIORITA cross-visibility.
+
+Steps to Reproduce
+    Log in to the Brij admin dashboard.
+    Impersonate Brand-A (e.g., Rythm Drinks).
+    Duplicate the browser tab.
+    In the new tab, Cancel Impersonation.
+    Navigate to Brand-B (e.g., Seniorita).
+    View the "Experiences" list for Brand-B.
+    Switch back to the first tab (Brand-A) and refresh or navigate back to the Experiences list.
+    Observe: The list displays Brand-B’s experiences while the UI header still claims to be in Brand-A’s account.
+
+Expected Behavior
+    Each tab/session should maintain strict data isolation based on the active Brand ID.
+    Upon canceling impersonation or switching brands, the local cache/state should be cleared or re-validated.
+    Expected: Brand-A’s dashboard should only ever show Brand-A’s experiences.
+Actual Behavior
+    The application serves cached data from the most recently accessed brand across all open tabs, resulting in Brand-B's data appearing inside Brand-A's UI.
+
+Acceptance Criteria
+     State Isolation: Ensure that the "Experiences" data fetch is strictly tied to the active account ID in the current session/tab.
+    Cache Clearance: Implement a cache-bust or state reset when "Cancel Impersonation" is triggered.
+    Navigation Guard: Ensure that navigating between different brand dashboards triggers a fresh API call that ignores stale client-side data.
+    Verification: Verify that duplicating tabs and switching brands no longer results in data "bleeding" between accounts.
+
+Attachments
+    Video: [https://www.loom.com/share/3c889942beb54e658cf41e9ac4c6dcef?from_recorder=1&focus_title=1]
+    Screenshot: Attached (Shows Rythm account displaying "Seniorita Rebate" experiences).
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212621987964376
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212621987964364
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Kindly help to share the Dev+QA dates?
+Muhammad Bilal Qamar: Dev complete date:- 28 Jan 2026
+QA:- 29 Jan 2026
+Muhammad Bilal Qamar: PR:- https://github.com/brij-it/client-v2/pull/3687
+Muhammad Bilal Qamar: Here is the Demo:-
+https://www.loom.com/share/1b0760360d7e4a8f873579bf4c63190a
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212995660037559
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212621987964360
+
+============================================================
+
+Ticket: Add Brand Filter Dropdown to Test Results (Super-Admin View)
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description
+Currently, Super-Admins viewing the Test Results dashboard have to scroll or use the search bar to find results for specific brands. To improve efficiency and reporting, we need to add a dedicated Brand Filter dropdown menu in the header section of the Test Results page.
+
+Technical Overview
+    Location: Test Results Header (adjacent to the "Test Lab" filter).
+    Target User: Super-Admin.
+    Functionality: A searchable dropdown menu that filters the table data based on the selected Brand(s).
+
+
+Acceptance Criteria:
+
+ UI/UX Implementation
+    Add a new dropdown component labeled "Brand" or "All Brands" next to the "Test Lab" filter.
+    The dropdown should match the existing design system (consistent with "Testing Panel" and "Test Lab" styling).
+    The dropdown should include a Search/Type-ahead feature to find brands quickly if the list is long.
+Functional Requirements
+    By default, the filter should be set to "All Brands".
+    Upon selecting a specific brand, the table below must update dynamically to show only records associated with that brand.
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212621253654272
+
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Kindly help to share the Dev+QA dates?
+Muhammad Bilal Qamar: Dev complete date:- 26 Jan 2026
+QA: 27 Jan 2026
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/client-v2/pull/3685
+Muhammad Bilal Qamar: Demo: https://www.loom.com/share/4940aaff10a24a56904e7f83fdb83c3c
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212995660037562
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212621253654257
+
+============================================================
+
+Ticket: Slow Performance When Adding Phone Number in Super Admin on Prod
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+While adding a phone number in the Super Admin panel, the action works correctly on production but takes a long time to complete. This delay is likely due to missing indexing, as the production environment has a large user collection.
+Steps to Reproduce:
+    Log in as Super Admin.
+    Navigate to the superadmin setting
+    Add or update a phone number for a user.
+Expected Result:
+The phone number should be added/updated quickly.
+https://www.loom.com/share/dcbbeb7af77342fc9fe744646ae3d5b3
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052Kindly help to share the Dev+QA dates?
+Muhammad Bilal Qamar: dev complete:- 28 Jan 2026
+QA: 29 Jan 2026
+Muhammad Bilal Qamar: PR: https://github.com/brij-it/BD-API/pull/518
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1212995660037565
+
+Alina Arshad: performance will be verify on prod
+Alina Arshad: on prod, saving the phone number is still taking time https://app.asana.com/1/1201107700666250/profile/1210959074337052
+Alina Arshad: verified on prod
+https://www.loom.com/share/6d088e5fba7d42329167fe7e5e098f3f
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213201500083189
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212870702829628
+
+============================================================
+
+Ticket: V2 superadmin export module count bug
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212354477571170
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212354477571172
+
+
+Jolie has many modules but the superadmin export says they have 0.
+
+Comments:
+Ali Arshad: this needs more investigation before it can be estimated properly.
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052Kindly help to share the Dev+QA dates?
+Muhammad Bilal Qamar: Dev Complete Date:- 30-Jan-2026
+QA- 2-Feb-2026
+Muhammad Bilal Qamar: PR: https://github.com/brij-it/BD-API/pull/521
+Muhammad Bilal Qamar: Here the problem is for old modules the createdAt and updatedAt is missing thats why module count is not reflecting properly in v2 export . So for null dates I have added the condition in aggregation so it will consider them to the older one. in that way it is working fine
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212995664877675
+
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212995664877673
+
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1210959074337052 when we copy the registration module from the template then registration module count is not showing in the v2 export 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213010488182099
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213010488182101
+
+Alina Arshad: verified on staging
+https://www.loom.com/share/a73d0e0c74f248ffac395a5457d762c5
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213013578239738
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212354477571175
+
+============================================================
+
+Ticket: Missing some customer emails in export and Google Sheet
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+Customer emails are missing in the exported files and Google Sheets. The system is using the customer email instead of the user email, causing incorrect data in exports.
+Steps to Reproduce:
+    Go to the customer list
+    Export the data to a file (CSV/Excel) or Google Sheet.
+    Observe the email column in the exported file.
+Expected Result:
+The email column should display the user's email.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212458028598323
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212473635749874
+
+
+
+
+
+
+Comments:
+Jake Cable: fyi i checked this today in outeredge and it worked fine for me. https://app.asana.com/1/1201107700666250/profile/1207663571492699 can you confirm there is still an issue with this export.
+Muhammad Zahid: Dev completion: 29 Jan 2026
+QA Completion: 30 Jan 2026
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1212348644420736 , actually this export works fine for me as well, but it seems to be an edge case where some emails are missing. We need to figure this out, as I am still facing this issue on "New Brand" on RC.
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1207663571492699 interesting - we can leave it in the sprint and see why these edge cases persist
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 I noticed the Dev and QA completion dates were set for Jan 23rd and 26th, but the task is still showing in 'To Do.' Could you give us an update on where this stands? If we're running behind, let's re-estimate the dates so the board stays accurate.
+https://app.asana.com/1/1201107700666250/task/1212458028598320/comment/1212926365927893?focus=true
+
+Thanks
+Muhammad Zahid: https://app.asana.com/1/1201107700666250/profile/1207663571492699 this is not issue. Actually there is a custom property inside this brand which is overriding global customer Email. This is not production level issue. Maybe we need to add restriction on properties creation.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212974020958262
+
+
+No fixes done against it. Let me know if it is not the case. cc https://app.asana.com/1/1201107700666250/profile/1201201865067203
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212458028598320
+
+============================================================
+
+Ticket: [High Priority] Add email, phone, & date parameter filters to Registration & Rebate Customer API endpoints
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Currently the two endpoints for exporting customer data (Rebates & Registrations are separate endpoints) does not allow for finding a specific set of email addresses. You can only export the full set of customers every time (or a subset of the first page, but without any sorting)
+
+Registrations: https://www.notion.so/brii-it/in-progress-Customer-Registrations-271db0fc8946807a9828f13150dcba25
+Rebates: https://www.notion.so/brii-it/in-progress-Customer-Rebates-281db0fc8946806f99b5ffc3f3be0897
+
+To Do: add the below optional filters to both endpoints
+    Allow for filtering to an email, or list of emails. 
+        User should be able to look for "eren@brij.it"
+        User should be able to look for "eren@brij.it" and get multliple results if they exist
+        or [eren@brij.it, jake@brij.it, name@email.com]. 
+        Allow for searching up to X number of emails, maybe 100? dev to define based on speed/size of response being under 1 sec.
+    Allow for filtering to a phone number, or list of phone numbers. 
+        User should be able to look for "+1-123-456-7890". 
+        User should be able to look for "123" and get multiple results if they exist.
+        user can search for [+1-123-456-7890, +1-165-381-6548] and get two profiles back (or more if they match)
+        Allow for searching up to X numbers, maybe 100? dev to define based on speed/size of response being under 1 sec.
+    Allow for filtering by created date so user can get all new profiles from yesterday
+        user can search for between "2025-12-25 00:00:00" and "2025-12-25 23:59:59"get all profiles created that day in database time (UTC)
+        user can leave out time range and all records will be returned
+
+
+Comments:
+Muhammad Bilal Qamar: Dev Complete Date: 30 Jan 2026
+QA: 3 Feb 2026
+Muhammad Bilal Qamar: here is the PR for this:-
+https://github.com/brij-it/BD-API/pull/522
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 once the PR approve please proceed with the deployment?
+Muhammad Bilal Qamar: here is the postman collection for testing. make sure while testing you can change the base Url and the api key 
+CC: https://app.asana.com/1/1201107700666250/profile/1211544608708780
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212893933301501
+
+============================================================
+
+Ticket: Fix Incorrect Time Zone Labels and Normalize Date/Time Display to Account Time Zone
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Currently, dates and times in BD are displaying incorrect and non-standard time zone abbreviations such as C1T, C2T, C5T, C7T, C9T, etc. These are not valid real-world time zone abbreviations and are causing confusion for brands.
+Additionally, campaign-related timestamps (e.g., last active, purchase date, campaign window) are not consistently adjusted to the account’s configured time zone, leading to incorrect or misleading date/time values.
+This has already caused real customer impact (e.g., campaign window reverting unexpectedly).
+
+Problem Observed 
+    UI displays invalid time zone abbreviations (C1T, C2T, etc.).
+    Time values do not consistently reflect the account-level time zone.
+    Campaign windows appear to shift or revert due to incorrect time zone handling.
+        separate ticket involved: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211044787721980?focus=true
+    Confusing and unreliable experience for brands.
+ 
+ Expected Behavior 
+    Use valid, standard time zone abbreviations only (e.g., PST, CST, EST, GMT, UTC).
+    All timestamps should be:
+        Stored consistently (always UTC in database).
+        Displayed in BD UI as the brand account user's time zone.
+    Campaign windows should not change unexpectedly due to time zone conversion issues.
+        this is being handled in a separate ticket: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1211044787721980?focus=true
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212500516442929
+
+Mohammad Haris Ali: https://app.asana.com/0/profile/1202446395276917 required your assistance to reproduce this issue?
+Mohammad Haris Ali: Brand: Caraway
+Eren Yar: here's how it shows for me on MacOS 26 and Atlas browser
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212518139334352
+
+Zoofee: I was able to reproduce this, looks like the issue is happening Backend / shared formatter is emitting a garbage timezone label
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212675478313691
+
+Mohammad Haris Ali: https://app.asana.com/0/profile/1202446395276917 yes checked with https://app.asana.com/0/profile/1207764933789358 will handle this issue, included in the upcoming sprint for rectification
+Zoofee: https://app.asana.com/app/asana/-/get_asset?asset_id=1212675478313697
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212675478313699
+
+Muhammad Zahid: Dev completion: 23 Jan 2026
+QA Completion: 26 Jan 2026
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please acknowledge and deploy the changes once the PR approved?
+Muhammad Zahid: https://app.asana.com/1/1201107700666250/profile/1211544608708780 need to take approval from https://app.asana.com/1/1201107700666250/profile/1212348644420736 on current setup of timezone.
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1212348644420736any update on this?
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212500516442925
+
+============================================================
+
+Ticket: Performance Issue: Optimize/Remove Count Query on Reg/Rebate Click
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Maryam
+
+Description:
+When clicking on single "Reg/Rebate", the system is performing a count operation that continues to run/load even after the action is initiated. This specific count query is causing a significant bottleneck, making the API call/response extremely slow.
+Problem Breakdown
+    Issue: Redundant or unoptimized count query on click.
+    Impact: High latency for the user; slow system response.
+    Observation: The count persists even when the user expects the data to be loading, suggests it might be blocking the main execution thread or hitting the DB too hard.
+Proposed Solution
+    Audit: Identify if the count is necessary for the initial load.
+    Optimization: * If the count is required, move it to an asynchronous call so it doesn't block the main data fetch.
+        Use a cached count or a metadata-based estimate instead of a live scan.
+        If not critical, remove the count entirely for this specific action.
+
+Acceptance Criteria
+    Clicking "Loading Reg/Rebate" triggers the main action without visible lag.
+    The slow "count" logic is either optimized, cached, or made asynchronous.
+
+
+Comments:
+Mohammad Haris Ali: As per discussion with https://app.asana.com/1/1201107700666250/profile/1210873530051744 will help to check this also requested to include with in this sprint for the rectification, causing a performance issue so improvements required on it
+
+Thanks
+
+cc: https://app.asana.com/1/1201107700666250/profile/1212348644420736
+Ali Arshad: plz verify on rc
+Mohammad Haris Ali: https://app.asana.com/0/1211544696407869/1211544696407869 Fyi please
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212995445438607
+
+============================================================
+
+Ticket: Custom Domain Validation & Redirection in Redirect Service
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Alina Arshad
+
+Description:
+Currently, the redirect service needs to be enhanced to ensure brand consistency and security by validating custom domains. If a user attempts to access an "experience" using an incorrect or mismatched domain, the service should automatically redirect them to the correct, authorized custom domain.
+
+Technical Context
+    Service: Redirect Service
+    Objective: Implement a validation layer that checks the incoming request domain against the registered custom domain for that specific experience.
+
+Acceptance Criteria:
+    Domain Mapping Check: The service must fetch the authorized custom domain associated with the specific "experience" ID from the database/config.
+    Validation Logic: * If the request domain matches the authorized custom domain, proceed with the standard redirect.
+        If the request domain does not match (e.g., user is using a generic or old domain), trigger a redirect to the correct custom domain.
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212763261306430
+
+============================================================
+
+Ticket: [High Priority] Customer and Registration counts refresh
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Currently, customer and registration counts displayed in BD tables rely on real-time filtering via MongoDB, which causes significant latency as the number of records increases. To improve performance, we propose transitioning to a scheduled count-update system.
+ 
+Instead of fetching counts on page load, counts will be precomputed and updated on a regular cadence (e.g., daily). Users will also be able to view the last updated timestamp and trigger a manual refresh if needed.
+ 
+ Goals / Outcomes: 
+    Improve load performance and UX for views with high record volumes
+    Reduce server strain from real-time MongoDB count queries
+    Provide user visibility into data freshness and allow manual refresh
+ 
+ User Story: 
+As a Brij user,
+I want to see customer and registration counts that load quickly with a clear last-updated timestamp,
+So that I can make fast, informed decisions without waiting for slow queries.
+ 
+ Scope / Requirements: 
+    Move customer and registration counts to a scheduled (daily) update system
+    Display last-updated timestamp under each count (e.g., “Updated Jan 14 at 3:42pm”)
+    Add refresh icon/button next to count allowing manual refresh (optional: with spinner/loading indicator)
+    Ensure counts are still accurate and synced to filters if applicable
+    Backend service or job for updating counts must be reliable and monitorable
+    Trying to refresh while a previously requested refresh is running should cancel the prior refresh
+ 
+ Design Considerations: 
+    Timestamp and refresh button should be visually subtle and non-intrusive
+    Ensure refreshed counts don't interrupt other page activity
+    PM Prototype is https://www.figma.com/make/OiVw7y4hB5nPPYlZl8YDnv/Registrations-Customers-count-refresh?t=FxVRtISAvyBjAOf1-1 
+    Design Loom is https://www.loom.com/share/daecdf0e65cd488d8e4576ec15068509 (we want to use the first design from the Loom.)
+    Design Figma is https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=42681-171689&t=53q7d25hpAIe1Qf4-11
+ 
+ Dependencies: 
+    Backend support for storing precomputed counts and tracking timestamps
+    Frontend updates for count display, timestamp, and refresh interaction
+ 
+ Acceptance Criteria: 
+    Pre-calculated counts load instantly on BD table views
+    Last-updated timestamp is visible and accurate to users time zone/time
+    Manual refresh successfully triggers backend update and reflects new count
+    No noticeable performance regression on the page
+    Works across environments (dev, staging, prod)
+
+Outstanding Questions:
+    There are a lot of potential filters on this page, I believe we will only show timestamped filter totals if they have been used before. So the first time a filter gets used it would not have a total from the queue and would have to be queried in real time, possibly introducing slowness for users.
+    If a filter gets used once and then not again for a long period of time, do we want to continue to query for it daily? Or do we want saved filter query results to get removed over some time interval if they are unused? 7 days seems like a reasonable timeframe for removal.
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Kindly help to share the Dev+QA dates?
+Muhammad Bilal Qamar: Dev Complete Date:- 30-Jan-2026
+QA- 2-Feb-2026
+Muhammad Bilal Qamar: here are the PRs
+https://github.com/brij-it/BD-API/pull/528
+https://github.com/brij-it/client-v2/pull/3696
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Now the count is showing correctly for Super Admin after refreshing
+https://www.loom.com/share/9c37be2e394245c5956dc4c9e9294370
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212829012987901
+
+============================================================
+
+Ticket: Loader keeps spinning when search returns no records in Registration/Rebate listing
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Issue:
+When searching for a record in Registration listing or Rebate customer listing that does not exist, the grid correctly shows “No record found”, but the total count section continues to show a loader because the total count API call does not resolve.
+Steps to Reproduce:
+    Open Registration listing or Rebate customer listing.
+    Search for a value (email/name) that does not exist.
+    Observe the total count section.
+Actual Result:
+    Table shows “No record found”.
+    Total count area keeps showing a loader and never resolves.
+Expected Result:
+    Total count section should resolve and display 0 results.
+    Loader should stop once the search is completed.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212980984273249
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212980984273251
+
+
+
+
+Comments:
+Maryam Afnan: https://app.asana.com/app/asana/-/get_asset?asset_id=1213100253409910
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213100253409912
+
+Verified
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212980984273240
+
+============================================================
+
+Ticket: Desktop View – Add White Logo Background Option in Digital Hub Advanced Settings
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Request
+    When user turns on "Enable Desktop View" we should show a sub-setting nested under it labeled "Show White Background Behind Logo"
+        indent this sub-setting so it looks nested
+    ENABLE by default so it continues to show for brands that already have it
+    Update CA to use this new setting and remove the white oval around the logo when this new setting is OFF
+    Update preview in BD to match the setting - show white when on, background matches side menu color when off
+    run a migration for all experiences that have desktop enabled
+
+
+**Post discussion clarifications:
+
+    we are going to put the white background option for digital hub nested under the desktop mode only
+    we are going to keep the white background option for webapp nested under the desktop mode only
+    it will never be an option for mobile view for digital hub or webapp
+    we should not expose this option in the advanced settings of rebate experience (i think i saw it as an option there during the demo)
+    before we launch the feature, i will need a list from the DB of every instance of a customer who has the desktop version enabled for a Digital Hub. after release, i will change the settings on each of these since the default beahvior will have changed (we did this when we released the feature for webapp).
+
+
+Comments:
+Eren Yar: https://app.asana.com/1/1201107700666250/profile/1212348644420736 we may need to take a 2nd look at this. if this is only enabled in desktop view, it wouldn't let them use it in mobile view and teh same background image is used across both views. there still may be a case where part of the background image is dark and part is light, warranting it being added for desktop view but please review the two views and make sure it makes sense to add to digital hubs only for desktop. it may make sense to add to both views or even skip this ticket in place of something higher priority. see the comparison below, it's the same background in both modes.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212909913078205
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212909913078203
+
+Muhammad Zahid: Dev completion: 27 Jan 2026
+QA Completion: 28 Jan 2026
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1212348644420736 I have marked this ticket as scope changed, https://app.asana.com/1/1201107700666250/profile/1207764933789358 said that we want to do this for non-desktop view as well.
+Muhammad Zahid: Previously this background was specific to Desktop view. On directions of https://app.asana.com/1/1201107700666250/profile/1212348644420736 this should be generic to Both view mobile view and desktop view. For this we need to do more change on BD and on CA as well
+Muhammad Zahid: https://github.com/brij-it/client-v2/pull/3694
+https://github.com/brij-it/consumer-app-v2/pull/1626
+PRs for this ticket
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 PR approved can you proceed with the deployment?
+Mohammad Haris Ali: Checked with https://app.asana.com/1/1201107700666250/profile/1207764933789358 it required C.A approval as well, informed to https://app.asana.com/1/1201107700666250/profile/1201107662944600will proceed with RC today 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213038281292900
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212694341790846
+
+============================================================
+
+Ticket: Unable to login after uninstalling and reinstalling the Brij Shopify app
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description 
+When the Brij app is uninstalled from a Shopify store and then reinstalled, the app fails to work correctly. Upon accessing the app after reinstallation, an error message is displayed preventing the user from logging in.
+ 
+Error Message:
+ 
+“Unable to login, please reinstall the Brij application in your account.”
+ 
+Reinstalling the app again does not resolve the issue.
+ 
+ Steps to Reproduce 
+    Install the Brij app from the Shopify App Store.
+    Uninstall the Brij app from the Shopify admin.
+    Reinstall the Brij app on the same Shopify store.
+Expected Result 
+    The app should initialize successfully after reinstallation.
+    The user should be able to log in and access the Brij dashboard without errors.
+ 
+ Actual Result 
+    The app shows an error message:
+    “Unable to login, please reinstall the Brij application in your account.”
+    User is blocked and cannot proceed.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212976290743220
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207663571492699 please help to check if this is fixed then move it accordingly? Thanks
+Alina Arshad: Verified on staging
+https://www.loom.com/share/0cbb315af4d1407fa6af53277c6de090
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213055149683508
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212976290743213
+
+============================================================
+
+Ticket: [High Priority] Prevent Enabling Purchase Details and Complete Profile Together in a Single Experience
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Context:
+A rare configuration issue has been identified where the registration process breaks if both "Purchase Details" and "Complete Profile" are enabled for the same experience.
+
+
+A registration issue occurs in a rare configuration where both “Purchase Details” and “Complete Profile” are enabled on the same experience.
+This combination causes the registration flow to break.
+Although this is a configuration issue and not a general bug, we need to add a backend (BD) validation/check to ensure these two options cannot be enabled simultaneously for the same experience.
+This will prevent future misconfigurations and avoid registration failures.
+
+Proposed Solution
+Add a backend validation that disallows enabling both:
+Purchase Details
+Complete Profile
+on the same experience.
+If one is enabled, the other should either be blocked or return a clear validation error.
+
+
+Acceptance Criteria
+✅ Backend validation exists to prevent both Purchase Details and Complete Profile from being enabled together on a single experience.
+✅ Attempting to enable both configurations results in a clear validation error (API or admin-facing).
+✅ Registration flow does not break when configurations are valid.
+✅ Existing experiences with valid configurations continue to work without regression.
+
+Validation Message Warning ⚠️
+"Purchase Details and Complete Profile cannot both be enabled simultaneously."
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/0/1212348646989402/1212348646989402 We need to include in the upcoming sprint, suggested by https://app.asana.com/0/1201107700699817/1201107700699817 
+Jake Cable: added high priority label to subject of ticket
+Mohammad Haris Ali: Thanks for the help https://app.asana.com/1/1201107700666250/profile/1212348644420736
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1212854337444367
+
+Muhammad Zahid: Dev completion: 23 Jan 2026
+QA Completion: 26 Jan 2026
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Please acknowledge once the PR is approved and deployed to Staging
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1211220636601438
+
+============================================================
+
+Ticket: Search experience Slug in experience & variant 
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+In Brij-demo account, the "A/B testing" Experience has Slug 8E1Y, but I'm not able to search by the Slug (the Brij ID). 
+
+Search results of Experience Name:
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212870625416350
+
+Search results of Slug
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212870625416348
+
+Existing experience dropdown showing Inactive UI
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212909835768286
+
+Example from Dynamic Link experience selector (should be gray though)
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212909835768288
+
+
+
+To Do:
+Watch the loom video for the Zack suggested issues:
+https://www.loom.com/share/fd19dd8475224f8fb465eba7d886b13f
+
+    Add the slug (Brij ID) to the Experience name within the dropdown list, as lighter gray text but same font/spacing 
+        Allow searching by slug to return matching results
+    Add the slug (Brij ID) to the Variant name within the dropdown list, as lighter gray text but same font/spacing
+        Allow searching by slug to return matching results
+    Make "Inactive" experiences and variants show at the bottom in their own section
+    Increase width of experience and variant dropdown to show more of the name
+        no explicit recommendation on size
+    In the variant filter, move "Include Parent" to the top with a line break under it.
+        keep the line break under the All Variants checkbox too
+        no functionality should change as a result, this is just reordering and making a better distinction between the filters
+    NEW A user must have at least one item selected in the Variants dropdown
+        you can not have every option unselected
+            you must have selected either the parent or all variants or a variant
+    If a user unselects Include Parent and All Variants without selecting an individual variant, this should be the equivalent of having nothing selected.
+        The counts for everything in the analytics page should account for this and show values of ) in all boxes.
+        https://www.loom.com/share/096e1fbb8ab74e31a84e351910f38f56 here explaining
+    NEW Current hover state on "All Variants" or "Include Parent" grays the background for both
+        these should have distinct hover state once we split them apart
+Jake suggested changes:
+    Add a visual divider (line break) between Active Experiences and Inactive Experiences in the Experience(s) dropdown; no divider is needed below All Experiences or All Inactive.
+    Display experiences in a nested structure, where individual experiences are shown indented under their respective Active or Inactive parent groups.
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358could you please check this ticket and let us update 0.5 working days added sufficient?
+Muhammad Zahid: Dev completion: 29 Jan 2026
+QA Completion: 2 Feb 2026
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213097469514486
+
+Spacing should be corrected
+Only name should be dottted
+Slug should always show
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1212870625416351
+
+============================================================
+
+Ticket: Fix Server Crash: TypeError in
+
+Section: Archived
+
+Dev: Zahid
+
+Description:
+The server is experiencing crashes and automatic restarts due to an unhandled TypeError. This appears to be impacting platform stability and causing "rotating blue dots" for users.
+Error Summary:
+    Type: TypeError: Cannot read properties of undefined (reading '_id')
+    Root Cause: The code is attempting to access regModuleData[0]._id, but regModuleData[0] is undefined (likely an empty array or null result from a previous query).
+    Timestamp of Incident: 2026-02-02T22:26:34.3...
+
+Technical Stack Trace
+    File: server/services/utils.service.ts
+    Function: updateRegistrationModuleWhereUsed
+    Line: 725:74
+    Triggered by: ProductService.updateWhereUsedFieldOfProductModules (product.service.ts:426:7)
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213096286700504
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 As per the discussion, you need to get this rectified with in this sprint
+
+Asana Link: https://app.asana.com/1/1201107700666250/task/1213096286700501
+
+============================================================

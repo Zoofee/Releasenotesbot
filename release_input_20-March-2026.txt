@@ -1,0 +1,1031 @@
+BRIJ Release Notes - BD 20-March-2026
+============================================================
+
+
+Ticket: Add Hover State to “Start from a Blank Canvas” in Template Library
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Description:
+Currently in the Template Library, template cards have a hover state that displays a dark/grey overlay with visible modules. However, the “Start from a Blank Canvas” option does not have a hover state. It does have a selected state (blue outline), but it is missing a hover interaction consistent with the other template cards.
+
+Proposed Solution:
+Apply the same dark/grey overlay hover treatment used on template cards to the “Start from a Blank Canvas” card so that it follows the same interaction pattern.
+    Use the same overlay style as existing template hover states.
+    Ensure consistency with how modules are revealed on hover (where applicable).
+    Maintain the existing selected (blue outline) state.
+    also, the blank template card should be selected by default when the user comes into the webapp flow (currently nothing is selected.
+Design Notes:
+Jake note - i dont officially have a design, but assuming this will use the same overlay as the templates use. Arsh will update the ticket if design team disagrees.
+
+Acceptance Criteria:
+    Hovering over “Start from a Blank Canvas” displays the same dark/grey overlay treatment as other template cards.
+    Interaction matches existing Template Library hover behavior.
+    No regression to selected (blue outline) state.
+
+Loom: https://www.loom.com/share/8e610c5459e1485cae8a635758f6050b
+Figma: https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=43799-226295&t=ktVs5Bg3aUuio0kL-11
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213561038903877
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213561038903875
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358Kindly help to confirm the Dev Complete and QA Dates?
+Muhammad Zahid: https://app.asana.com/1/1201107700666250/profile/1212348644420736 will provide design for hovered state of Blank Canvas in template library
+Maryam Afnan: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213526102026140?focus=true
+
+============================================================
+
+Ticket: White space in templates when selected
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Description:
+Right now when a template is selected the focus adds a blue outline to the card, but there is a little white space in the corners where it appears the rounding of the image and the rounding of the border dont match. Also, if we have enough modules in the template to cause scrolling, there is a white scrollbar on the right side but its not obvious its a scroll bar and just looks like blank space.
+
+Proposed Solution:
+    make the rounding of the card image and the rounding of the border to match when the template is selected.
+    remove scrollbar completely when template is selected. 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213533761405706
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213533761405708
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358Kindly help to confirm the Dev Complete and QA Dates?
+Maryam Afnan: Staging Verified
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213593124032390
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213593124032392
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213591461526395
+
+Maryam Afnan: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213533761405704?focus=true
+
+============================================================
+
+Ticket: Reduce Visual Noise of Template Library
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Problem: Too many auto-playing videos on load feels jarring and overwhelming.
+
+Solution:
+        No autoplay at all in template cards, just show first frame of video as still image.
+        Only play video in the preview when a template is clicked on. 
+
+Goal: Make template browsing calmer, clearer, and more intentional.
+
+Comments:
+Jake Cable: we didnt really expect to have video to start, but since we have it, it's becoming obvious its too much happening at once when you come into the library
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Kindly help to confirm the Dev Complete and QA Dates?
+Maryam Afnan: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213526102026127?focus=true
+
+============================================================
+
+Ticket: Add HubSpot Field in V2 Export
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+We need to add a HubSpot field in the V2 Export. Currently, this field is not included in the export file.
+Requirement:
+    Add the HubSpot field in the V2 export.
+    Ensure the field is correctly mapped with the relevant data.
+    Validate that the field appears in  V2 export 
+    Confirm that the data format matches HubSpot requirements.
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213454099819654
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213454099819656
+
+
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1212348644420736 we need to target this in upcoming sprint, please help to prioritze it
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 Kindly help to confirm the Dev Complete and QA Dates?
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1213556685165536
+
+here is the PR for this
+https://github.com/brij-it/BD-API/pull/584
+Mohammad Haris Ali: Thanks https://app.asana.com/1/1201107700666250/profile/1210959074337052 for the update https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to review
+Alina Arshad: Verified on staging
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213589314567043
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213589314567045
+
+Alina Arshad: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+cc: https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Alina Arshad: Prod verified 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213817002481535
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213454095826357?focus=true
+
+============================================================
+
+Ticket: Add "Retailer" Brand Category & "Internal" feature flag
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Some brands like demo or test should (and any real brands that want to) be able to see all experience and module templates. Also she wants to create templates (suggestion from Felipe) just for Retailers like Lowe's. Since that isn't one of our existing categories we couldn't add these just for them so in the same ticket I included to add the "retailer" brand category to the brand details popup, as an option in the dropdown. The template design suggested is a second feature flag nested under "experience templates" to "see all experience templates".
+
+To Do UPDATED:
+    Add two new Brand Category options called "Retailer" and "Internal" in the dropdown within the Brand details popup
+
+TO DO:
+    Add a new Brand Category called "Retailer" in the dropdown within the Brand details popup
+    add new feature flag nested under Experience Templates called "See All Experience Templates"
+    Add logic to the experience template flow, if new feature flag is on, to see all templates regardless of what category the brand is in
+    Add logic to the module template selector UI, if new feature flag is on, to see all templates regardless of what category the brand is in
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358Kindly help to confirm the Dev Complete and QA Dates?
+Alina Arshad: https://app.asana.com/1/1201107700666250/profile/1207764933789358internal category is not showing in the filter dropdown in brand listing and dashboard(General,Rebate)
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213518532243688
+
+Alina Arshad: we only did this part:
+To Do UPDATED:
+    Add two new Brand Category options called "Retailer" and "Internal" in the dropdown within the Brand details popup
+
+Alina Arshad: Bugs: S0: 0
+S1:01
+S2:0
+S3:0
+Reopen: 1
+cc: https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Mohammad Haris Ali: Thanks https://app.asana.com/1/1201107700666250/profile/1207663571492699 i will update it in the KPI sheet
+Alina Arshad: Verified on prod
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213817002481539
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213527873012341?focus=true
+
+============================================================
+
+Ticket: Add "Feature Flags" to the data we send to Pendo
+
+Section: Archived
+
+Dev: Bilal
+
+QA Cleared by: Alina Arshad
+
+Description:
+Problem: we currently dont add "Feature Flags" to the data we send in Pendo. It would be helpful in setting up upsell popups to specific accounts (for features we already have like rebates, sweeps, etc.)
+
+Requirement: Send all of the current feature flags we have in the app to Pendo
+    the flags should be from the account level not the user level
+    Is it possible for these to update automatically whenever we add new feature flags within the app so we dont have to worry about Pendo getting out of sync.
+    i think we are also going to put these into Hex as well so we should probably only have one query that does both (may want to talk with Sush to see what he is doing for Hex)
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052Kindly help to confirm the Dev Complete and QA Dates?
+Muhammad Bilal Qamar: here is the PR for this
+https://github.com/brij-it/client-v2/pull/3780
+Mohammad Haris Ali: Thanks https://app.asana.com/1/1201107700666250/profile/1210959074337052 for the update https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to review
+Muhammad Bilal Qamar: https://app.asana.com/app/asana/-/get_asset?asset_id=1213565558245003
+
+
+
+I am sending all the feature flag to pendo like this.
+FYI: added a suffic called "ff_" so all the attributes that has prefix "ff_" should be considered as feature flag
+Alina Arshad: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+cc: https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Alina Arshad: Verified on prod
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213817002481543
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213498820962384?focus=true
+
+============================================================
+
+Ticket: [High Priority] Include warning in custom code settings page & suggest to link to Brij cookie policy page
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Update the warning banner on the Custom Code page in settings.
+
+Use this Figma for the banner and language: https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=2-6805&t=94EBPaKlLHBkuCFY-4
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213542898714311
+
+
+
+
+Comments:
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1210238684508769 there is no description to this card, can you please add some information?
+Alina Arshad: Verified on rc
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213594068531290
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213594068531292
+
+Alina Arshad: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+cc: https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Alina Arshad: Just for reference:
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213629782426557
+
+Alina Arshad: Verified on prod
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213817002481547
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213381465721576?focus=true
+
+============================================================
+
+Ticket: System email addresses look like spam
+
+Section: Archived
+
+Dev: Bilal
+
+Description:
+Context
+
+Currently when you add a new Team Member to a brand account, or organization, the invitiation comes from auth@em2545.mail.brij.it. Can we remove the em2545 part of the subdomain? auth@mail.brij.it would be ok but even removing the mail. part would be ideal too if it doesn't conflict with our normal personal business emails.
+
+Same request for the magic link emails, also seen below. They come from auth@em5245.platform.brij.it. Can we remove the em5245 on these, and maybe use the mail. subdomain? it's wierd the consumer emails say platform and the brand BD login emails say mail. If anything the brand emails should say platform since they are logging in to BD and consumers are logging into CA. I understand keeping these emails different if needed since they are from different platforms/apps.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212802289369459
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212820163049940
+
+
+
+
+Comments:
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1202141288967942 can you give bilal sendgrid access?
+Mohammad Haris Ali: https://app.asana.com/app/asana/-/get_asset?asset_id=1213542183024973
+
+https://app.asana.com/1/1201107700666250/profile/1210959074337052 you can follow up with https://app.asana.com/1/1201107700666250/profile/1202141288967942 here, also once you get the access please confirm us back?
+https://brijit.slack.com/archives/C07NAASERRC/p1772639743404109
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052once you unblocked please  help to confirm the Dev Complete and QA Dates?
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 need to consult with https://app.asana.com/1/1201107700666250/profile/1201107700691426 on this ticket, posted in agenda here:
+Slack Chat Link:
+https://brijit.slack.com/archives/C06DDE7N9M3/p1772770283396319
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213556530749006
+
+Muhammad Bilal Qamar: PR: https://github.com/brij-it/server-v2/pull/1332
+Muhammad Bilal Qamar: this subdomain is setuped 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213565558245000
+
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1210959074337052 RC is showing incorrect domain
+Waiting for Diego’s confirmation that this env var has been set on RC 
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213591461526433
+
+Alina Arshad: Verified on RC for account creation, magic link and reset password
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213599419053189
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213599419053183
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213599419053185
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213599419053187
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213599419053191
+
+Alina Arshad: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+cc: https://app.asana.com/1/1201107700666250/profile/1201201865067203
+Maryam Afnan: verified registrations magic link
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213783309045078
+
+Alina Arshad: Verified on prod
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213817002481551
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213817002481553
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213817002481555
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212802289369447?focus=true
+
+============================================================
+
+Ticket: Hotfix-Davines Rebate issue salon list selection
+
+Section: Deployed to RC-QA verified
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+There appears to be an issue with the Davines rebate experience preventing users from selecting a salon and continuing with registration.
+
+Experience link:
+https://brij.it/c/VE7K
+
+Issue:
+After completing registration, users are prompted to select their salon from a list. However, when selecting any salon (for example “Meraki” or other options), the selection does not trigger the Next button or allow the user to proceed.
+
+Steps to reproduce:
+
+Open the experience: https://brij.it/c/VE7K
+
+Complete the registration flow
+
+Navigate to the Salon selection step
+
+Select any salon from the list (e.g., Meraki)
+
+Notice that nothing happens and the user cannot proceed
+https://www.loom.com/share/6347dae3e1f8419a856bb89a129bd609
+
+Comments:
+Mohammad Haris Ali: Hey https://app.asana.com/1/1201107700666250/profile/1202446395276917 https://app.asana.com/1/1201107700666250/profile/1202789802854117 kindly look into this
+Zoofee: Tests Performed
+
+1. Clean CSV Upload
+
+A cleaned CSV without quotes or formatting issues was uploaded.
+Result:
+    Dropdown search worked correctly.
+    Selection worked for test salons.
+Conclusion:
+    CSV formatting issues (quotes, spacing) were not the root cause.
+
+
+2. Basic Meraki Isolation
+
+Test CSV containing only:
+
+Item Name
+Meraki
+
+
+Result:
+    Selection worked.
+    Next button enabled.
+Conclusion:
+    The Meraki record itself is valid.
+
+
+3. Meraki With Other Salons
+
+Test CSV:
+
+Item Name
+Meraki
+021 Salon
+Test Salon 123
+
+
+Result:
+    All selections worked.
+Conclusion:
+    Having multiple salons in the dataset does not break the dropdown.
+
+
+4. Renamed Meraki
+
+Test CSV:
+
+Item Name
+Meraki Test QA
+021 Salon
+Test Salon 123
+
+
+Result:
+    All selections worked.
+Conclusion:
+    The literal name “Meraki” is not causing the issue.
+
+
+5. New Meraki-style Records
+
+Test CSV:
+
+Item Name
+Meraki QA Salon
+021 Salon
+Test Salon 123
+
+
+Result:
+    All selections worked.
+Conclusion:
+    The system correctly handles new Meraki-like entries.
+
+
+6. Individual Meraki Variant Tests
+
+Each Meraki-related row from the dataset was tested with:
+
+Meraki + one additional Meraki-related salon
+
+
+Examples tested:
+    MERAKI ROOM CHICAGO
+    MERAKI SALON & BARBER - JAMIE PAUL
+    MERAKI SALON & DAY SPA
+    MERAKI SALON & EXTENSIONS
+    MERAKI SALON-STEPHANIE DORE
+    Meraki Hair Studio
+    Meraki Salon (Montgomery) - SHOP
+Result:
+    All selections worked.
+Conclusion:
+    No individual Meraki record is causing the issue.
+
+
+7. Meraki Group Test
+
+Test CSV containing all Meraki-related records:
+
+Meraki
+MERAKI ROOM CHICAGO
+MERAKI SALON & BARBER - JAMIE PAUL
+MERAKI SALON & DAY SPA
+MERAKI SALON & EXTENSIONS
+MERAKI SALON-STEPHANIE DORE
+Meraki Hair Studio
+Meraki Salon (Montgomery) - SHOP
+021 Salon
+
+
+Result:
+    All selections worked.
+Conclusion:
+    Multiple Meraki records together do not break selection.
+
+
+Key Findings
+
+From all testing:
+    Meraki records are valid and selectable.
+    CSV formatting issues do not reproduce the problem.
+    Duplicate or similar salon names do not reproduce the issue.
+    The issue only occurs when the full salon dataset (~4500 rows) is loaded.
+This strongly indicates the problem is not caused by Meraki data itself, but rather by another record within the full dataset interfering with the search component.
+
+
+Likely Root Cause
+
+A malformed or conflicting entry somewhere else in the large dataset may be affecting the dropdown search behavior.
+Common causes in large dropdown datasets include:
+    hidden characters in records
+    duplicate labels
+    malformed strings
+    special characters breaking search indexing
+    dropdown search limitations when handling very large lists
+
+
+Recommended Next Steps
+
+1. Dataset Binary Isolation
+Split the full dataset into halves.
+Example:
+Test A
+First ~2000 rows
+Test B
+Remaining ~2500 rows
+Test Meraki selection in both datasets.
+Result interpretation:
+
+Result
+Meaning
+Only one half fails
+Broken record exists in that half
+Both work
+issue tied to full dataset size
+
+
+2. Narrow Down the Problematic Record
+Continue halving the failing dataset until the specific row causing the issue is identified.
+This method typically finds the problematic record in 5–6 iterations.
+
+3. Inspect Suspicious Records
+Look for rows containing:
+    unusual punctuation
+    unescaped quotes
+    line breaks
+    trailing spaces
+    duplicate salon names
+
+
+Current Conclusion
+
+Based on the investigation:
+
+> The issue is not caused by Meraki records themselves. Testing confirms that Meraki salons function correctly in isolation and in smaller datasets. The failure occurs only when the full salon dataset is loaded, indicating that another malformed or conflicting record in the dataset likely disrupts the dropdown search or selection behavior.
+
+Zoofee: 
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1202446395276917 please confirm is this resolved now?
+Eren Yar: https://app.asana.com/1/1201107700666250/profile/1208693317328544, this is a repeat issue. Davines seems to make strange or corrupt files. Can you record with them, or ask them to, a video on how they create these CSV files please? cc: https://app.asana.com/1/1201107700666250/profile/1208321057678838
+Eren Yar: https://app.asana.com/1/1201107700666250/profile/1211544608708780, please discuss with Zoofi how to create a working CSV file with the same data for this customer. File seems to be corrupt and causes issues in CA.
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1210238684508769 https://app.asana.com/1/1201107700666250/profile/1202446395276917, this file is not corrupt. I have also tried importing it manually. There seems to be an issue in the code, and it is easily reproducible.
+https://app.asana.com/1/1201107700666250/profile/1212348644420736 https://app.asana.com/1/1201107700666250/profile/1201201865067203, please prioritize this bug as we have an issue in the CA app
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1211544608708780 ok as this is in the S1 category so i will include in this sprint and ask https://app.asana.com/1/1201107700666250/profile/1207764933789358if he has bandwidth to resolve this issue in on-going sprint?
+Mohammad Haris Ali: As per discussion with https://app.asana.com/1/1201107700666250/profile/1210959074337052 we need to send the hot-fix as soon, please take a look and communicate how long it will take?
+Muhammad Bilal Qamar: here is the PR for this fix:
+https://github.com/brij-it/consumer-app-v2/pull/1713
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210959074337052 kindly follow up w.r.t also once its get deployed please help to confrim to https://app.asana.com/1/1201107700666250/profile/1202446395276917https://brijit.slack.com/archives/C07NAASERRC/p1773641321782329
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210238684508769 https://app.asana.com/1/1201107700666250/profile/1212348644420736
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213677928308060
+
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1201107662944600 what is the plan with this ticket - we are almost at the point of release - does a hotfix still make sense for this ticket? cc: https://app.asana.com/1/1201107700666250/profile/1210238684508769
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1202446395276917 Here is the loom it is working fine now https://www.loom.com/share/c0a6e22d4b1848d290d76cdbd01148cb
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213704232502130
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213605974388783?focus=true
+
+============================================================
+
+Ticket: [HIGH PRIORITY] Add templates to digital hub and rebates
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Requirements: 
+    Templates should be available in digital hub and rebate experiences for brands users
+    Like webapp, we should have a new first step in the experience creation flow
+        Users should have a similar experience to webapp templates, where they can start from scratch or use one of the available templates for that experience type.
+    The functionality of viewing and using templates should basically be the same across all 3 experience types
+
+
+
+
+
+Comments:
+Madhur Jain: Hi https://app.asana.com/1/1201107700666250/profile/1212348644420736, attaching design for the Template library for the digital hub and rebate. 
+
+    Start from Blank will go straight into Digital Hub/Rebate create flow from scratch. 
+    Hovering over the Template card will show the modules included in that template. 
+Let me know if you need any changes in this. 
+
+Figma Link - https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=43799-226295&t=bfeieSIGKncbMjzk-11 | https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=43821-228950&t=bfeieSIGKncbMjzk-11
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213491169185177
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213491169185175
+
+Jake Cable: Acquire team ignore the filter button (for now) and as discussed the wrench on the templates is just a placeholder icon for design, we should show the icon for the first module in each template.
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1212348644420736 will help to attach the Design link here
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358Kindly help to confirm the Dev Complete and QA Dates?
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1207764933789358 there is a slight typo in the design for digital hub and rebates. they should say "Choose a Digital Hub Template" and "Choose a Rebate Template". https://app.asana.com/1/1201107700666250/profile/1210860694339440 can you update the figma to reflect the text change?
+Madhur Jain: https://app.asana.com/1/1201107700666250/profile/1212348644420736, I have updated the figma.
+
+cc: https://app.asana.com/0/1202106819316672/1202106819316672
+Muhammad Zahid: Dev completion: 11th March
+QA Completion: 13th March
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 will target to complete it today and QA tomorrow as planned
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to review and approve
+Muhammad Zahid: https://app.asana.com/1/1201107700666250/profile/1212348644420736 FYI 
+For Rebate Experience we have some fallback behaviors for rebate campaign
+    Phone Number will always be selected to None as it is a brand specific data.
+    Verification Criteria Module be be None for same reason.
+    Payout Type will fallback to Venmo, other option is Customer Choice but it has a Payout Campaign attached to it which is again brand specific
+    Payout Campaign Will be null/unselected as it is again brand specific
+    Communication channel will be copied as it is considering no feature flag like Enable Email Rebates flag in superadmin. Whatever is selected in Communication Channel Consumer App will start adopting it as it is.
+cc https://app.asana.com/1/1201107700666250/profile/1211544608708780 https://app.asana.com/1/1201107700666250/profile/1201201865067203
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213364989187152?focus=true
+
+============================================================
+
+Ticket: Add context for AI for every field in BD
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Alina Arshad
+
+Description:
+Notes:
+
+    Loom is https://www.loom.com/share/6105b96047f241d5a5b97125b58af398
+    Going with variation 1 described in the video, not variation 2
+        its the much simpler version
+
+
+1. Overview
+
+This feature enables Super Admins to edit individual content fields by clicking the field title.
+When a Super Admin hovers over a field title:
+    The title appears as a hyperlink.
+    Clicking the title opens a popup for editing that specific field.
+This popup handles only the selected field.
+It does not provide multi-field navigation or progress tracking.
+
+
+2. User Role Restriction
+
+Access: Super Admin only
+    Only Super Admins shall see the title styled as a hyperlink on hover.
+    Other roles shall see standard static titles.
+    Only Super Admins can open the editing popup.
+
+
+3. Functional Requirements
+
+3.1 Hover Behavior
+FR-1: When a Super Admin hovers over a field title:
+    The title shall visually change to indicate it is clickable (e.g., underline + link color).
+    Cursor changes to pointer.
+FR-2: Non-Super Admin users shall not see hover styling and shall not be able to trigger the popup.
+
+3.2 Popup Trigger
+FR-3: When a Super Admin clicks a field title, a popup shall open.
+FR-4: The popup shall correspond only to the field whose title was clicked.
+FR-5: Clicking elsewhere in the content block shall not open the popup.
+
+3.3 Popup Content
+The popup shall include:
+FR-6: Field name displayed clearly at the top.
+FR-7: An editable input area for that field’s content.
+FR-8: If the field has no existing content, a placeholder shall be shown indicating empty state.
+FR-9: If content exists, it shall be pre-populated in the input area.
+
+3.4 Save & Close Behavior
+FR-10: The popup shall include a “Save” button.
+FR-11: Clicking “Save” shall:
+    Persist changes to the field.
+    Provide visual confirmation (e.g., success message or checkmark).
+FR-12: The popup shall include a “Close” option.
+FR-13: If the user attempts to close with unsaved changes:
+    The system shall prompt: Save / Discard / Cancel.
+
+3.5 UI State
+FR-14: While the popup is open, the selected field in the main interface shall be visually highlighted.
+
+
+4. Explicitly NOT Included in Variation 1
+
+    No field progress indicator
+    No “Next” button
+    No multi-field navigation
+    No AI tag
+    No hover snippet preview
+    No contextual snippet preview
+    No workflow across multiple fields
+Each field is edited independently via its title.
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213288930282665
+
+
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213288930282653?focus=true
+
+============================================================
+
+Ticket: Fix responsive layout + padding issues in HTML Generation Agent (Preview, Pop-ups, Analytics)
+
+Section: Archived
+
+Dev: Ali Arshad
+
+QA Cleared by: Alina Arshad
+
+Description:
+Description:
+While testing the HTML AI chat several responsive layout and fit-and-finish issues were identified. The primary concern is that the AI views are not preserving the app’s default padding and spacing system (as seen in the non-AI views), and resizing behavior is introducing excessive or inconsistent spacing that significantly shrinks important content.
+
+The app should inherit and maintain the same default layout principles as the rest of the app when AI chat is expanded, adjusting responsively without degrading readability or shrinking primary content areas unnecessarily.
+
+
+ Primary Objective
+
+Ensure all AI-related views:
+    Preserve the default padding and spacing system used in the non-AI version of the app.
+    Do not introduce additional padding beyond the established layout standards.
+    Responsively adjust without reducing readability or shrinking critical UI areas.
+    Prioritize maximizing primary content (especially preview areas).
+
+
+ Issues to Address
+
+1. Excessive Horizontal Padding on Window Resize (Main Layout)
+Current Behavior:
+    When reducing window width, additional horizontal padding is added.
+    Content width shrinks more than necessary.
+    Text becomes very small and difficult to read.
+Expected Behavior:
+    Maintain the same default padding as the non-AI app.
+    Do not increase padding as width decreases.
+    If adjustments are required, padding should reduce proportionally.
+    Prioritize maximizing usable content width.
+
+2. Preview Pane Shrinks Too Aggressively
+The preview is a primary editing surface and must be optimized for visibility.
+Current Behavior:
+    Preview height decreases even when available window height remains unchanged.
+    Excess padding reduces usable preview space.
+Expected Behavior:
+    Preview should use full available height.
+    Minimize unnecessary vertical and horizontal padding.
+    Match spacing rules from non-AI views.
+    Maximize preview size during edits.
+
+3. Modal / Pop-up Layout Issues (e.g., QR Code View)
+Current Behavior:
+    Modals touch the edges of the viewport at smaller widths.
+    Inconsistent padding inside and around modals.
+    Available height is not fully utilized.
+    Internal layout (e.g., QR code spacing) visually distorts when resizing.
+Expected Behavior:
+    Modals should always maintain consistent margin from viewport edges.
+    Use full available height where possible.
+    Preserve internal spacing consistent with non-AI modal standards.
+    Maintain stable visual proportions across sizes.
+
+
+Ref: https://www.loom.com/share/3d8ffb860abd4db8abed3f138ef50f4e
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213589474913988
+
+
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213502503093133?focus=true
+
+============================================================
+
+Ticket: [High Priority] Add USA States as a 2nd dropdown to the Privacy setup screen
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+    Add "USA States" as a 2nd dropdown to the privacy setup screen 
+        add CA (which is California) to default list when enable checkbox is true
+        USA should be removed entirely from countries list and it should be managed by states dropdown for US
+    Allow user to select all or deselect all in the states dropdown
+    Update Consumer App to respect the new state logic if consumer is in the selected states (or not) for when to show banner - ipapi gives state in addition to country.
+    Add warning banner across the top of the page
+    Change name of tab to be Privacy and Compliance under settings
+    Prefill the Cookie Policy description with this text:
+    "We use cookies to ensure this experience works properly and, with your consent, to analyze usage and provide personalized content and marketing. You can change your preferences at any time."
+        this text should appear for new accounts but we shouldnt overwrite text in existing accounts 
+
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213557220292893
+
+
+
+there is a UI in BD Figma file here: https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=31024-582730&t=j9cMuaZtB1j8PHtE-0
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213552286864224
+
+
+
+
+Comments:
+Ali Arshad: https://app.asana.com/1/1201107700666250/profile/1210238684508769 there is no description to this card, can you please add some information?
+Jake Cable: here is more of mockup of what it should look like. you can ignore the right side for now which has the marketing consents and just include the changes for the cookie banner. see https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=31024-582730&t=j9cMuaZtB1j8PHtE-0.
+Madhur Jain: Hi https://app.asana.com/1/1201107700666250/profile/1212348644420736, attaching the design for the cookie banner. Let me know if you need any other changes.
+[https://www.figma.com/design/QvuQ2NFWZufHGC68F9LKsM/Brand-Dashboard?node-id=31024-582730&t=CPNgvBR2WKDAU5C2-11]
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213520791131323
+
+Mohammad Haris Ali: Thanks https://app.asana.com/1/1201107700666250/profile/1210860694339440 👍 will check it accordingly
+Mohammad Haris Ali: Dev Completed need to deploy the changes today and handover to QA team https://app.asana.com/1/1201107700666250/profile/1207663571492699 please follow up QA cleared 13th-Mar-2026
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1210873530051744 kindly help to check review the PR, thanks
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 will attach demo and handover to QA with in 60mins
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 will complete the bugs with in 2 hours
+Alina Arshad: Verified on prod
+https://drive.google.com/file/d/1PDZNOUDroV_hL_xk6g-4kRrHZqnx2u82/view?usp=sharing
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213381465721573?focus=true
+
+============================================================
+
+Ticket: Need way to identify if experience was built from template and which templateID was used
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Maryam
+
+Description:
+Requirement:
+    
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358Kindly help to confirm the Dev Complete and QA Dates?
+Muhammad Zahid: https://app.asana.com/app/asana/-/get_asset?asset_id=1213513729981801
+
+Jake Cable: https://app.asana.com/1/1201107700666250/profile/1207764933789358 is original experience in this case a reference to the Template itself?
+Maryam Afnan: RC verified
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213566880569471
+
+Maryam Afnan: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213435827690179?focus=true
+
+============================================================
+
+Ticket: Template Issues
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Template creation having multiple issues mentioned below the sub-task, check for the rectification 
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 Kindly help to confirm the Dev Complete and QA Dates?
+Alina Arshad: Bugs: S0: 0
+S1:0
+S2:0
+S3:0
+Reopen: 0
+cc: https://app.asana.com/1/1201107700666250/profile/1201201865067203
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1212782603735748?focus=true
+
+============================================================
+
+Ticket: Misaligned Radio Buttons for Child Experiences in Experience Dropdown
+
+Section: Archived
+
+Dev: Zahid
+
+QA Cleared by: Alina Arshad
+
+Description:
+Issue:
+In the Experience dropdown, the radio buttons for child experiences have excessive space on the left side. Because of this spacing, the child experience options do not align properly with the first letter of the parent experience, causing a UI alignment issue.
+Steps to Reproduce:
+    Open the Experience dropdown.
+    Locate a parent experience with child experiences.
+    Observe the radio buttons of the child experiences.
+Expected Result:
+The child experience radio buttons should align with the first letter of the parent experience without extra left spacing.
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1207764933789358 This issue suggested by https://app.asana.com/1/1201107700666250/profile/1210873530051744 and we need to fix in the on-going sprint please take a look and get this resolved
+Alina Arshad: Verfied on rc
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710787358817
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710787358819
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710787358821
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710541264138
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710541264140
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710541264142
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710541264144
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710541264146
+
+https://app.asana.com/app/asana/-/get_asset?asset_id=1213710541264148
+
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213624487198317?focus=true
+
+============================================================
+
+Ticket: [Bug] Skullcandy Organization CSV Export Failing (Large Dataset)
+
+Section: In-Progress
+
+Dev: Bilal
+
+QA Cleared by: Maryam
+
+Description:
+Description
+AJ is reporting a critical failure when attempting to export the Customers Table at the Organization Level for Skullcandy. This appears to be a large-scale export that is failing to generate or send the CSV to the user.
+Current Status
+    Issue: Export requests made on Tuesday (multiple times) and Wednesday have not been received.
+    Attempted Fix: A previous fix was applied by Ali Arshad but was unsuccessful during verification.
+    Owner: https://app.asana.com/1/1201107700666250/profile/1210959074337052 is currently investigating a new fix.
+
+
+Comments:
+Mohammad Haris Ali: https://app.asana.com/1/1201107700666250/profile/1211544608708780 just kindly help to test this ticket on RC or if want to check on the larger number data please do it on Prod and confirm to https://app.asana.com/1/1201107700666250/profile/1211145422781028 as he is having meeting with Skull Candy tomorrow (Friday)
+
+cc: https://app.asana.com/1/1201107700666250/profile/1210959074337052 https://app.asana.com/1/1201107700666250/profile/1210873530051744
+Maryam Afnan: Here are the files of export
+Mohammad Haris Ali: Reopening this ticket due to https://app.asana.com/1/1201107700666250/profile/1210873530051744 suggestion need to add sort in the export reg https://app.asana.com/1/1201107700666250/profile/1210959074337052 1 day ETA communicated
+Maryam Afnan: https://app.asana.com/1/1201107700666250/profile/1211145422781028The export is working fine it takes approximately 30 to 45 minutes to complete
+cc: https://app.asana.com/1/1201107700666250/profile/1210959074337052
+Mohammad Haris Ali: Jira ticket link:
+https://brij-it.atlassian.net/jira/software/c/projects/AQ/boards/34?selectedIssue=AQ-13
+
+Asana Link: https://app.asana.com/1/1201107700666250/project/1201995460807427/task/1213724801895934?focus=true
+
+============================================================
